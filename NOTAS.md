@@ -23,6 +23,19 @@ entero al empezar un chat nuevo.)
 - Cuando decidamos algo importante, dame
   este archivo entero actualizado.
 
+## Reglas para el asistente
+- Di siempre qué has comprobado y qué es
+  suposición tuya. No des por hecho que
+  algo funciona sin haberlo verificado.
+- Si dudas o no sabes, dilo.
+- Antes de pedirme grabar, borrar o
+  ejecutar algo, explícame qué hace.
+- No me pidas pegar claves ni archivos
+  enteros: solo el error o las líneas
+  relevantes.
+- Revisa lo que dices contra este archivo
+  (hay decisiones antiguas descartadas).
+
 ## Objetivo
 Robot de escritorio con ESP32-S3 que
 habla con Gemini Live directo: sin
@@ -88,6 +101,18 @@ cosas sin tocar el núcleo:
    guía de montaje y de configuración
    en español para mis amigos.
 
+## Cómo trabajamos (método)
+- Ciclo: editar un poco, compilar, grabar
+  por USB y probar. Un cambio cada vez.
+- Tras cada cambio que funcione, guardar
+  en Git (commit) con una nota breve: es
+  la red de seguridad para volver atrás.
+- No hace falta saber C++: lo hacemos
+  juntos y me explicas cada cambio.
+- Modelo recomendado para el chat:
+  Sonnet 5.5 a esfuerzo medio; Opus solo
+  para fallos difíciles.
+
 ## Base de código
 - Mi fork de Pati
   (General-dev-all/Pati-Robot, MIT).
@@ -123,6 +148,9 @@ cosas sin tocar el núcleo:
   Google. La palabra de activación se
   detecta en el chip: no sale audio
   antes de decirla.
+- Mitigaciones previstas: LED encendido
+  mientras se envía audio y botón de
+  silencio que corte el micrófono.
 - Revisar los términos de la capa
   gratuita sobre el uso de los datos.
 
@@ -209,10 +237,11 @@ del panel.
 - No escucha mientras habla (eco).
 - Memoria entre conversaciones: notas
   cortas guardadas en el chip.
-- Pati no muestra texto en pantalla (su
-  autor lo decidió así). Avisos sin cupo
-  ni red: animación y sonido; el texto
-  exigiría añadir una fuente.
+- Según un comentario del código, Pati no
+  muestra texto en pantalla (decisión de
+  su autor, no un límite técnico). Avisos
+  sin cupo ni red: animación y sonido;
+  el texto exige añadir una fuente.
 - Avisos propios con frases grabadas en
   el chip: clave rechazada, "dame un
   minuto" (límite por minuto), "por hoy
@@ -230,7 +259,8 @@ del panel.
 - Por voz: listar y cancelar.
 - Si duerme, se despierta a la hora.
 - Los dice con Gemini; si no hay cupo o
-  red: animación y sonido.
+  red: animación y sonido (o texto, si se
+  añade la fuente).
 - También gestionables desde el panel web.
 
 ## Funciones posteriores (por fases)
@@ -262,6 +292,61 @@ Integrarlo fuera de ESPHome: sin
 comprobar. Plan B: otra palabra, botón o
 radar. Solo se prueba con el robot.
 
+## Qué se arregla con código y qué no
+(Dificultades orientativas: no he leído
+todo el código de Pati.)
+A) Con código:
+- Texto en pantalla (media): fuente con
+  acentos y función de dibujo, o imágenes
+  ya preparadas.
+- Panel en turco, personalidad infantil y
+  modelo antiguo (baja/media): traducir,
+  cambiar el prompt, poner gemini-3.8-live
+  y probar que el protocolo no cambió.
+- Contraseña del panel (media).
+- Reconectar sesiones cortadas (media).
+- No escuchar mientras habla (baja/media).
+- Avisos de cupo con sus frases (media).
+- Tareas en PC y servidores (media, código
+  en ambos lados).
+- Radar: reducir falsos positivos con
+  zona de puerta y esperas largas; no se
+  elimina del todo.
+- "Ok bravo" (alta e incierta): al final.
+B) Con un proceso, sin programar:
+- pati.bin insuficiente: compilar y grabar
+  por USB. Versión de ESP-IDF, puerto
+  UART y driver: se comprueban al conectar.
+- Alimentación 5 V y 2 A, licencia MIT y
+  criterios de éxito.
+C) Límites que el código no cambia:
+- Wi-Fi solo de 2,4 GHz (el router debe
+  tenerla activa).
+- Privacidad: el audio pasa por Google;
+  se mitiga con la palabra en el chip, el
+  LED de envío y el botón de silencio.
+- Cupo y condiciones de Google: por eso
+  existe el plan B por HTTPS.
+- Memoria y potencia del ESP32: si no cabe,
+  optimizar o añadir un segundo ESP32
+  como "cuerpo".
+
+## Por verificar pronto (sin comprobar)
+- Que las etiquetas de mi pantalla y mi
+  placa coinciden con los pines.
+- Qué versión de ESP-IDF pide la etiqueta
+  devkit y si compila en Windows.
+- Si la guía de la rama devkit trae una
+  imagen completa para grabar.
+- Qué modelo de Gemini usa esa versión y
+  si funciona con gemini-3.8-live.
+- El consumo real con el contador de uso
+  y si el contexto cuenta en cada turno.
+- Los términos de la capa gratuita sobre
+  datos.
+- Integrar microWakeWord fuera de ESPHome.
+- Fiabilidad del radar en mi habitación.
+
 ## Fases (con criterios de éxito)
 1. Comprobar piezas y etiquetas.
 2. Instalar Git y ESP-IDF (la versión que
@@ -272,20 +357,26 @@ radar. Solo se prueba con el robot.
    Éxito: pantalla con luz e imagen,
    el micro capta, el altavoz suena y
    responde en pocos segundos.
-6. Mi versión: panel y prompt en español,
-   dirección de actualización, avisos de
-   cupo, no escuchar mientras habla y base
-   modular con configuración editable.
-7. Recordatorios y temporizadores.
+6. Mi versión base: panel y prompt en
+   español, gemini-3.8-live, dirección de
+   actualización, no escuchar mientras
+   habla, contraseña del panel, LED de
+   envío de audio, botón de silencio y
+   base modular con configuración
+   editable.
+7. Avisos de cupo y reconexión de
+   sesiones.
+8. Recordatorios y temporizadores.
    Éxito: sobreviven a un reinicio.
-8. "Ok bravo". Éxito (propuesto): al menos
-   18 de 20 a 1 m y pocos falsos
-   positivos en 30 min con la tele puesta.
-9. Radar y estados. Éxito (propuesto):
-   despierta solo en entradas reales.
-10. Cabeza con servos.
-11. Agente del PC.
-12. Domótica y macros.
+9. Texto en pantalla (fuente con acentos).
+10. "Ok bravo". Éxito (propuesto): al menos
+    18 de 20 a 1 m y pocos falsos
+    positivos en 30 min con la tele puesta.
+11. Radar y estados. Éxito (propuesto):
+    despierta solo en entradas reales.
+12. Cabeza con servos.
+13. Agente del PC.
+14. Tareas en servidores, domótica y macros.
 
 ## Compras futuras (avísame cuándo)
 - Fase radar y cabeza: radar LD2450,
