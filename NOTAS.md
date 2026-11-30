@@ -18,6 +18,8 @@ entero al empezar un chat nuevo.)
   dime cuándo toca comprar piezas.
 - Si nos atascamos tras dos intentos,
   dime si conviene un modelo más potente.
+- Una fase se da por cerrada cuando se
+  cumplen sus criterios de éxito.
 - Cuando decidamos algo importante, dame
   este archivo entero actualizado.
 
@@ -26,12 +28,14 @@ Robot de escritorio con ESP32-S3 que
 habla con Gemini Live directo: sin
 Raspberry, servidor ni VPS. Gratis de
 usar (sin cuotas; solo el coste de
-montarlo). Español, personalidad
-sarcástica pero cariñosa, ojos animados.
-Replicable: cada amigo con su robot, su
-clave de Gemini y su configuración. Cada
-clave, en su propio proyecto de Google
-(el cupo es por proyecto).
+montarlo; presupuesto máximo 200 € por
+robot). Español, personalidad sarcástica
+pero cariñosa, ojos animados y cabeza
+que me sigue. Replicable: cada amigo con
+su robot, su clave de Gemini y su
+configuración. Cada clave, en su propio
+proyecto de Google (el cupo es por
+proyecto).
 
 ## Escalable y modificable (requisito clave)
 Debe ser fácil añadir funciones y cambiar
@@ -69,11 +73,11 @@ cosas sin tocar el núcleo:
    su perfil (JSON) desde el panel:
    nombre, personalidad, herramientas,
    umbrales, palabra de activación.
-8. Agentes externos (PC, scripts):
-   protocolo HTTP simple y documentado
-   (un punto para avisos y otro para
-   órdenes), para añadir otros con poco
-   código.
+8. Agentes externos (PC, servidores,
+   scripts): protocolo HTTP simple y
+   documentado (un punto para avisos y
+   otro para órdenes), para añadir otros
+   con poco código.
 9. Seguridad: solo órdenes de una lista
    permitida; confirmación por voz en lo
    delicado; claves solo en el panel.
@@ -88,6 +92,12 @@ cosas sin tocar el núcleo:
 - Mi fork de Pati
   (General-dev-all/Pati-Robot, MIT).
 - Rama devkit, etiqueta v2.2.8-devkit.
+- La etiqueta devkit es de verano de 2026
+  y ya no se mantiene: comprobar qué
+  versión de ESP-IDF pide.
+- Licencia: conservar el aviso MIT y la
+  atribución a Pati; revisar las
+  licencias de otros componentes.
 - La release v2.2.8 del repo ORIGINAL
   trae pati.bin y surum.json.
 - Mi fork no tiene releases.
@@ -108,6 +118,14 @@ cosas sin tocar el núcleo:
 - Audio: entrada 16 kHz, salida 24 kHz.
 - La clave se mete en el panel del robot.
 
+## Privacidad
+- El audio de las conversaciones va a
+  Google. La palabra de activación se
+  detecta en el chip: no sale audio
+  antes de decirla.
+- Revisar los términos de la capa
+  gratuita sobre el uso de los datos.
+
 ## Hardware (pedido en Amazon; comprobar
 los modelos exactos al llegar)
 - ESP32-S3-DevKitC-1 N16R8
@@ -118,6 +136,12 @@ los modelos exactos al llegar)
 - Protoboard, cables Dupont, pulsadores
 - Ya tengo: destornillador de precisión,
   cable USB-C de datos, cuenta de GitHub.
+- Alimentación: cargador USB de 5 V y 2 A
+  (el USB del PC, solo para pruebas).
+- Wi-Fi: el ESP32 solo usa 2,4 GHz.
+- Grabar por el puerto USB-C marcado
+  UART. Si Windows no reconoce la placa,
+  instalar el driver del puerto UART.
 
 ## Cableado (firmware/main/pati_pinler.h)
 Micro: VDD 3V3 (con 5 V se quema), GND,
@@ -139,6 +163,20 @@ números. GND: usar el carril de la
 protoboard. Si hay ruido en la pantalla,
 bajar la velocidad SPI (empieza en 40 MHz).
 
+## Primera grabación y primera prueba
+- pati.bin de la release es la imagen de
+  la aplicación para actualizar por wifi.
+  En una placa en blanco probablemente no
+  basta (faltan bootloader y tabla de
+  particiones).
+- Plan: compilar la etiqueta devkit tal
+  cual con ESP-IDF y grabarla por USB
+  (idf.py flash), salvo que la guía de la
+  rama devkit traiga una imagen completa.
+- Esperable en la primera prueba: panel
+  en turco, personalidad infantil y un
+  modelo de Gemini posiblemente antiguo.
+
 ## Actualizaciones (riesgo)
 El firmware consulta por defecto
 github.com/General-dev-all/Pati-Robot/
@@ -148,26 +186,39 @@ Solo actualiza si alguien pulsa el botón
 del panel.
 - Primera prueba: NO pulsar "comprobar
   actualizaciones".
-- Al compilar: cambiar
+- Al compilar mi versión: cambiar
   CONFIG_PATI_GUNCELLEME_ADRESI a mi fork.
 - En mi fork, activar GitHub Actions a mano.
 
 ## Diseño
 - Estados: Dormido, Despertando, Activo,
-  Libre (vive un buen rato), Somnoliento.
+  Libre (vive un buen rato, configurable,
+  p. ej. 30-60 min), Somnoliento.
 - Despierta con "ok bravo", al entrar
   alguien si la habitación estaba vacía
   (radar LD2450), con recordatorios y con
   alertas críticas del PC.
+- Radar: usar zona de puerta y persistencia
+  larga; necesita 5 V estables. Si falla
+  mucho: sensor PIR o botón.
+- Cabeza: 2 servos pan-tilt guiados por la
+  posición que da el radar; cámara
+  opcional más adelante.
 - No depende de que el PC esté encendido.
   Va enchufado por USB.
 - No escucha mientras habla (eco).
 - Memoria entre conversaciones: notas
   cortas guardadas en el chip.
+- Pati no muestra texto en pantalla (su
+  autor lo decidió así). Avisos sin cupo
+  ni red: animación y sonido; el texto
+  exigiría añadir una fuente.
 - Avisos propios con frases grabadas en
   el chip: clave rechazada, "dame un
   minuto" (límite por minuto), "por hoy
   no puedo más" (límite diario), sin red.
+- Seguridad del panel web: contraseña o
+  PIN, solo red local.
 
 ## Recordatorios y temporizadores
 - Por voz: "recuérdame en 20 minutos...",
@@ -179,7 +230,7 @@ del panel.
 - Por voz: listar y cancelar.
 - Si duerme, se despierta a la hora.
 - Los dice con Gemini; si no hay cupo o
-  red: texto en pantalla y sonido.
+  red: animación y sonido.
 - También gestionables desde el panel web.
 
 ## Funciones posteriores (por fases)
@@ -190,5 +241,74 @@ del panel.
   nervioso y avisa. Guarda la última
   lectura; si dejan de llegar: "PC
   apagado". Wake-on-LAN opcional.
+- Tareas en PC y servidores: cada equipo
+  ofrece una dirección web con órdenes
+  permitidas (el ESP32 no hace SSH).
+- Avisos de fin de tarea: cualquier
+  script avisa al robot por HTTP.
 - Comprobar red y servidores; multimedia
-  y micro del
+  y micro del PC; macros; cerrar el
+  proceso que más consume (con
+  confirmación). Idea: cuota de Claude.
+- Domótica por HTTP (tengo Home
+  Assistant; opcional para cada amigo).
+- PhoneBox (MIT) solo como inspiración.
+
+## "Ok bravo"
+ESP-SR: de pago y sin español
+(descartado). Alternativa: microWakeWord,
+entrenar en Colab (~20 min, gratis).
+Integrarlo fuera de ESPHome: sin
+comprobar. Plan B: otra palabra, botón o
+radar. Solo se prueba con el robot.
+
+## Fases (con criterios de éxito)
+1. Comprobar piezas y etiquetas.
+2. Instalar Git y ESP-IDF (la versión que
+   pida la etiqueta devkit) en Windows.
+3. Compilar la etiqueta devkit tal cual.
+4. Cablear en la protoboard.
+5. Grabar por USB y probar con Gemini.
+   Éxito: pantalla con luz e imagen,
+   el micro capta, el altavoz suena y
+   responde en pocos segundos.
+6. Mi versión: panel y prompt en español,
+   dirección de actualización, avisos de
+   cupo, no escuchar mientras habla y base
+   modular con configuración editable.
+7. Recordatorios y temporizadores.
+   Éxito: sobreviven a un reinicio.
+8. "Ok bravo". Éxito (propuesto): al menos
+   18 de 20 a 1 m y pocos falsos
+   positivos en 30 min con la tele puesta.
+9. Radar y estados. Éxito (propuesto):
+   despierta solo en entradas reales.
+10. Cabeza con servos.
+11. Agente del PC.
+12. Domótica y macros.
+
+## Compras futuras (avísame cuándo)
+- Fase radar y cabeza: radar LD2450,
+  2 servos MG90S con soporte pan-tilt,
+  fuente 5 V 3 A, condensador 470-1000 uF.
+- Solo si hace falta: segundo ESP32-S3
+  N16R8, altavoz de 40 mm, soldador y
+  multímetro.
+- Carcasa: cuando tenga impresora 3D;
+  cabeza ligera por los micro servos.
+
+## Descartado (no reabrir)
+- Raspberry Pi, servidor, VPS y Home
+  Assistant como cerebro.
+- xiaozhi con relé en el PC: solo plan B.
+- Plan B si Live falla: voz a texto,
+  modelo y voz por HTTPS directos desde
+  el ESP32.
+- Modelo local, API de pago, Gemini CLI,
+  Fable, plugins de memoria.
+
+## Estado actual
+Piezas pedidas en Amazon; esperando.
+(Al llegar, cambiar esta línea por:
+"Han llegado las piezas. Empecemos por
+comprobar las etiquetas".)
