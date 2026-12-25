@@ -145,3 +145,6 @@ CONFIG_LWIP_MAX_SOCKETS=16
 # Asama 2'nin tek isi olcum; olculen sayilar seri porttan okunacak.
 CONFIG_LOG_DEFAULT_LEVEL_INFO=y
 CONFIG_LOG_MAXIMUM_LEVEL_DEBUG=y
+
+# Cabe la cabecera Authorization de la contraseña del panel.
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
