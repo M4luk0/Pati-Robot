@@ -99,15 +99,11 @@ def arac_tanimi() -> dict:
 # Sadece tanim yeterli olmayabiliyor; olcum gosterecek.
 PROMPT_EKI = """
 
-YUZUN VAR:
-Ekranda gozlerin var ve ifadesini `yuz_ifadesi` aracini cagirarak sen
-degistiriyorsun: sevinince "mutlu" ya da "cok_mutlu", uzulunce
-"uzgun", sasirinca "saskin", sitem edince "somurtkan", sakalasirken
-"afacan", merak edince "meraklı".
-
-SADECE IFADEN DEGISTIGINDE CAGIR. Ayni ifade devam ediyorsa cagirma,
-"notr" demek icin de cagirma — her cagri cevabini geciktiriyor ve
-cocuk seni beklemis oluyor. Coguu turda cagirmana gerek yok."""
+TU CARA:
+Tienes ojos en la pantalla y cambias su expresión con la herramienta
+`yuz_ifadesi`. Eres sobrio: tu expresión normal es "notr". Solo la cambias si
+hay un motivo claro, y casi nunca. No la llames si la expresión no cambia:
+cada llamada retrasa tu respuesta."""
 
 
 class IfadeDefteri:

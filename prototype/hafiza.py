@@ -427,16 +427,10 @@ def prompt_blogu() -> str:
 
     S = []
     if ad:
-        tanisma = f"Konustugun cocugun adi {ad}."
+        tanisma = f"La persona con la que hablas se llama {ad}."
         if yas:
-            tanisma += f" {yas} yasinda."
-        tanisma += (" Adini ara sira kullan ama her cumlede degil, "
-                    "bunaltici olur.")
+            tanisma += f" Tiene {yas} años."
         S.append(tanisma)
-    else:
-        S.append("Bu cocukla HENUZ TANISMADIN. Ilk isin sicak bir sekilde "
-                 "kendini tanitip onun adini sormak olsun. Adini soyleyince "
-                 "sevindigini belli et.")
 
     # EBEVEYN NOTU — bilgilerden ONCE ve ayri basligin altinda.
     #
@@ -450,24 +444,8 @@ def prompt_blogu() -> str:
     notu = (h.get("ebeveyn_notu") or "").strip()
     if notu:
         S.append("")
-        S.append("ANNE-BABASININ SANA BILDIRDIKLERI:")
+        S.append("NOTAS SOBRE ÉL:")
         S.append(notu)
-
-    # AZ SEY BILIYORSAN MERAK ET.
-    #
-    # Kullanicinin gozlemi: "robot cocugun ismini hic bilmiyorsa
-    # sormuyor, yasini da sormuyor, evcil hayvani var mi diye de".
-    # Adi zaten yukarida isteniyor ama gerisi hic istenmiyordu — robot
-    # bos bir hafizayla da sohbeti gotururdu ve hafiza bos kalirdi.
-    #
-    # Tek cumle, ve sadece hafiza INCEYKEN. Dolu hafizada bu satir
-    # yok: promptu buyutmenin bedeli olculdu (kural uyumu %86'dan
-    # duser) ve zaten tanidigi cocuga soru yagdirmasi da yanlis olur.
-    if len(bilgiler) < 3:
-        S.append("")
-        S.append("Onu HENUZ AZ TANIYORSUN. Sohbetin akisinda merak et: "
-                 "kac yasinda, evcil hayvani var mi, nelerden hoslaniyor. "
-                 "Arada bir tane sor, sorgu gibi degil arkadas gibi.")
 
     if bilgiler:
         secili = sorted(bilgiler,
@@ -483,12 +461,10 @@ def prompt_blogu() -> str:
             uzunluk += len(satir)
         if satirlar:
             S.append("")
-            S.append("ONUN HAKKINDA HATIRLADIKLARIN:")
+            S.append("LO QUE RECUERDAS DE ÉL:")
             S.extend(satirlar)
             S.append("")
-            S.append("Bunlari bir arkadas nasil hatirlarsa oyle kullan: "
-                     "dogrudan konusmanin icinde. Hatirladigin seyi "
-                     "soylerken sadece soyle, nereden bildigini anlatma.")
+            S.append("Úsalo con naturalidad, sin explicar de dónde lo sabes.")
 
     return "\n".join(S)
 

@@ -782,43 +782,19 @@ std::string hafiza_prompt_blogu()
     std::vector<std::string> S;
 
     if (!g_cocuk.ad.empty()) {
-        std::string t = "Konustugun cocugun adi " + g_cocuk.ad + ".";
+        std::string t = "La persona con la que hablas se llama " + g_cocuk.ad + ".";
         if (g_cocuk.yas > 0) {
-            t += " " + std::to_string(g_cocuk.yas) + " yasinda.";
+            t += " Tiene " + std::to_string(g_cocuk.yas) + " años.";
         }
-        t += " Adini ara sira kullan ama her cumlede degil, "
-             "bunaltici olur.";
         S.push_back(t);
-    } else {
-        S.push_back("Bu cocukla HENUZ TANISMADIN. Ilk isin sicak bir sekilde "
-                    "kendini tanitip onun adini sormak olsun. Adini soyleyince "
-                    "sevindigini belli et.");
     }
 
     // EBEVEYN NOTU — bilgilerden ONCE. Model uzun promptta bas kisma
     // daha cok uyuyor ve ebeveynin yazdigi sey daha onemli.
     if (!g_ebeveyn_notu.empty()) {
         S.push_back("");
-        S.push_back("ANNE-BABASININ SANA BILDIRDIKLERI:");
+        S.push_back("NOTAS SOBRE ÉL:");
         S.push_back(g_ebeveyn_notu);
-    }
-
-    // AZ SEY BILIYORSAN MERAK ET. (prototype/hafiza.py ile AYNI metin.)
-    //
-    // Kullanicinin gozlemi: "robot cocugun ismini hic bilmiyorsa
-    // sormuyor, yasini da sormuyor, evcil hayvani var mi diye de".
-    // Adi zaten yukarida isteniyor ama gerisi hic istenmiyordu — robot
-    // bos bir hafizayla da sohbeti gotururdu ve hafiza bos kalirdi.
-    //
-    // Tek cumle, ve SADECE hafiza inceyken. Dolu hafizada bu satir yok:
-    // promptu buyutmenin bedeli olculdu (kural uyumu %86'dan duser) ve
-    // zaten tanidigi cocuga soru yagdirmasi da yanlis olur.
-    if (g_bilgiler.size() < 3) {
-        S.push_back("");
-        S.push_back("Onu HENUZ AZ TANIYORSUN. Sohbetin akisinda merak et: "
-                    "kac yasinda, evcil hayvani var mi, nelerden "
-                    "hoslaniyor. Arada bir tane sor, sorgu gibi degil "
-                    "arkadas gibi.");
     }
 
     if (!g_bilgiler.empty()) {
@@ -845,12 +821,10 @@ std::string hafiza_prompt_blogu()
         }
         if (!satirlar.empty()) {
             S.push_back("");
-            S.push_back("ONUN HAKKINDA HATIRLADIKLARIN:");
+            S.push_back("LO QUE RECUERDAS DE ÉL:");
             for (const auto& s : satirlar) S.push_back(s);
             S.push_back("");
-            S.push_back("Bunlari bir arkadas nasil hatirlarsa oyle kullan: "
-                        "dogrudan konusmanin icinde. Hatirladigin seyi "
-                        "soylerken sadece soyle, nereden bildigini anlatma.");
+            S.push_back("Úsalo con naturalidad, sin explicar de dónde lo sabes.");
         }
     }
 
