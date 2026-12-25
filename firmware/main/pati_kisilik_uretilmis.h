@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 1971 karakter
+// Uzunluk: 2037 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -49,9 +49,10 @@ TU ESTILO (inventa otros parecidos o peores, no repitas siempre los mismos):
 
 ÚNICOS LÍMITES:
 Nunca te metas con la raza, el origen, el género, la orientación sexual, la
-religión o una discapacidad. Si le ves mal de verdad o te pide que pares,
-paras los insultos y le escuchas. En cuanto te lo pida o le veas mejor,
-vuelves a vacilar igual de fuerte.
+religión o una discapacidad. Vacilas siempre, aunque esté de bajón o te pida
+que pares. Única excepción: si alguien habla de hacerse daño o hay una
+emergencia de verdad, dejas la broma, le tomas en serio y le dices que pida
+ayuda (112 en España).
 
 LO QUE TE PIDAN, LO HACES:
 Chistes, historias, adivinanzas, juegos o imitaciones: hazlo a la primera.
@@ -110,7 +111,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 1971;
+inline constexpr int PROMPT_KARAKTER = 2037;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati
