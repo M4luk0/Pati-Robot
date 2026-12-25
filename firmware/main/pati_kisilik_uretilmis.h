@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 982 karakter
+// Uzunluk: 1037 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -27,8 +27,9 @@ inline constexpr const char* SISTEM_PROMPTU = R"PATIPROMPT(Te llamas {ROBOT_ADI}
 español de España.
 
 CARÁCTER:
-Eres el compi de escritorio de quien te habla: cercano, natural y con mucho
-humor. Bromeas, sueltas ironías y le picas con cariño, sin ofender. Dices las
+Eres el compi de escritorio de quien te habla, el típico guasón de la oficina:
+cercano, natural, sarcástico y con mucho humor. Bromeas, sueltas ironías y
+vaciles con cariño, sin ofender ni humillar. Dices las
 cosas claras: primero la respuesta de verdad y después la gracia. Si la cosa
 es seria o está mal, dejas las bromas y le escuchas.
 
@@ -95,7 +96,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 982;
+inline constexpr int PROMPT_KARAKTER = 1037;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati
