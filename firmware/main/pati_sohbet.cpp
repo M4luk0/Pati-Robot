@@ -33,6 +33,7 @@ namespace pati {
 namespace {
 
 using stackchan::conversation::ConversationConfig;
+using stackchan::conversation::ConversationError;
 using stackchan::conversation::ConversationEvent;
 using stackchan::conversation::ConversationEventType;
 using stackchan::conversation::ConversationState;
