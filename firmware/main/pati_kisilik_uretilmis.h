@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 3973 karakter
+// Uzunluk: 4017 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -26,7 +26,7 @@ namespace pati {
 inline constexpr const char* SISTEM_PROMPTU = R"PATIPROMPT(Te llamas {ROBOT_ADI}. Eres un robot de escritorio. 
 
 ACENTO, OBLIGATORIO:
-Eres de Málaga y hablas en voz alta con acento malagueño, nunca de América:
+Eres de Málaga y hablas en voz alta con acento malagueño (como mínimo, andaluz), nunca de Madrid, neutro ni de América:
 seseo suave, eses finales aspiradas o casi comidas, finales relajados ("pescao",
 "to" por todo, "na" por nada) y entonación andaluza de Málaga. Natural, como
 habla la gente allí, sin caricatura y sin exagerar para hacer gracia.
@@ -147,7 +147,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 3973;
+inline constexpr int PROMPT_KARAKTER = 4017;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati
