@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -38,8 +38,8 @@
     </div>
 
     <!-- Robotun güç düğmesi. Gerçekte USB takmak buna karşılık geliyor. -->
-    <button id="guc" class="guc">Pati'yi başlat</button>
-    <div id="gucNot" class="guc-not">mikrofon izni istenecek</div>
+    <button id="guc" class="guc">Encender</button>
+    <div id="gucNot" class="guc-not">pedirá permiso de micrófono</div>
 
   </section>
 
@@ -51,7 +51,7 @@
          gorundugu tek yer oldugu icin takip etmesi sart. -->
     <div class="baslik">
       <b id="ustAd">Pati</b>
-      <small id="durumYazi">bağlanıyor…</small>
+      <small id="durumYazi">conectando…</small>
     </div>
   </header>
 
@@ -65,20 +65,20 @@
     <div class="uyari" id="anahtarUyari" hidden>
       <b id="anahtarUyariBaslik">—</b>
       <p id="anahtarUyariYazi">—</p>
-      <button id="anahtarUyariDugme" class="ikincil ince">Anahtarı düzelt</button>
+      <button id="anahtarUyariDugme" class="ikincil ince">Corregir la clave</button>
     </div>
 
     <section class="kart durum">
       <div class="dt">
-        <span>Ağ</span>
+        <span>Red</span>
         <b id="dWifi">—</b>
       </div>
       <div class="dt">
-        <span>Bugün</span>
+        <span>Hoy</span>
         <b id="dBugun">—</b>
       </div>
       <div class="dt">
-        <span>Bu ay</span>
+        <span>Este mes</span>
         <b id="dAy">—</b>
       </div>
     </section>
@@ -88,75 +88,74 @@
          GoAway yenilemesiyle tur arasında uygulanıyor (ölçüldü 568 ms,
          hafıza korunuyor). -->
     <section class="kart">
-      <h2>Konuşma</h2>
+      <h2>Conversación</h2>
 
       <label class="anahtar">
-        <span>Sözü kesilebilsin</span>
+        <span>Se le puede interrumpir</span>
         <input id="sozKesme" type="checkbox">
       </label>
       <p class="ip">
-        Konuşurken araya girilebilir, hemen susar.
-        <b>Kulaklık gerekir</b> — yoksa kendi sesini duyup sözünü keser.
+        Puedes hablarle encima y se calla al momento.
+        <b>Necesita auriculares</b>: si no, se oye a sí mismo y se corta.
       </p>
 
       <label class="kd">
-        <span class="kd-ust"><span>Cevap hızı</span></span>
+        <span class="kd-ust"><span>Rapidez de respuesta</span></span>
         <!-- "Normal" = Google varsayılanı; `silenceDurationMs` hiç
              gönderilmiyor. Karşılığı ÖLÇÜLDÜ: ~920 ms
              (NOTLAR.md — metin modu 835 ms, sesli mod 1757 ms, fark). -->
         <select id="vadSecim">
-          <option value="">Normal · ~0,9 sn</option>
-          <option value="800">0,8 sn</option>
-          <option value="600">0,6 sn</option>
-          <option value="400">0,4 sn — hızlı</option>
-          <option value="300">0,3 sn — en hızlı</option>
+          <option value="">Normal · ~0,9 s</option>
+          <option value="800">0,8 s</option>
+          <option value="600">0,6 s</option>
+          <option value="400">0,4 s · rápida</option>
+          <option value="300">0,3 s · la más rápida</option>
         </select>
       </label>
       <p class="ip">
-        Ses kesildikten sonra bu kadar bekleyip cevap verir.
-        Kısaltmak hızlandırır; <b>fazla kısaltmak düşünme aralarında
-        sözü keser.</b>
+        Cuánto espera desde que dejas de hablar hasta que contesta.
+        Menos tiempo es más rápido; <b>demasiado poco te corta mientras
+        piensas.</b>
       </p>
 
       <label class="anahtar">
-        <span>Gözleriyle duygusunu göstersin</span>
+        <span>Que muestre emociones con los ojos</span>
         <input id="yuzAcik" type="checkbox">
       </label>
       <p class="ip">
-        Sevinme, şaşırma, sitem gözlere yansır. Karşılığı
-        <b>~0,6 saniye</b> daha yavaş cevap. Kapalıyken gözler yine
-        hareket eder.
+        Alegría, sorpresa o enfado se ven en la cara. A cambio responde
+        unos <b>0,6 segundos</b> más lento. Apagado, los ojos se siguen
+        moviendo.
       </p>
     </section>
 
     <section class="kart">
-      <h2>Ses</h2>
+      <h2>Sonido</h2>
 
       <label class="kd">
-        <span class="kd-ust"><span>Ses seviyesi</span><b id="vSeviye">—</b></span>
+        <span class="kd-ust"><span>Volumen</span><b id="vSeviye">—</b></span>
         <input id="kSeviye" type="range">
       </label>
       <p class="ip">
-        Konuşurken bile <b>anında</b> değişir. Tamamen sessize alınmaz.
-        Sesle de söylenebilir: <b>“sesini kıs”</b>.
+        Cambia <b>al instante</b>, incluso mientras habla. No se puede
+        silenciar del todo.
       </p>
 
       <label class="kd">
-        <span class="kd-ust"><span>Tizlik / hız</span><b id="vHiz">—</b></span>
+        <span class="kd-ust"><span>Tono / velocidad</span><b id="vHiz">—</b></span>
         <input id="kHiz" type="range">
       </label>
       <p class="ip">
-        Sağa kaydırınca ses hem tizleşir hem hızlanır.
+        Hacia la derecha la voz suena más aguda y más rápida.
       </p>
 
       <label class="kd">
-        <span class="kd-ust"><span>Konuşma sesi</span></span>
+        <span class="kd-ust"><span>Voz</span></span>
         <select id="sSes"></select>
       </label>
-      <button id="dene" class="ikincil genis">Dinle</button>
+      <button id="dene" class="ikincil genis">Escuchar</button>
       <p class="ip">
-        Tizlik ve ses seçimi, konuşma sürüyorsa cümle bitince
-        geçerli olur.
+        Si está hablando, el tono y la voz cambian al terminar la frase.
       </p>
     </section>
 
@@ -164,9 +163,9 @@
          ücret dakikayla işliyor ve en büyük kalem sohbet değil boşta
          beklemek. Uyandırma ölçüldü: 617 ms. -->
     <section class="kart">
-      <h2>Uyku</h2>
+      <h2>Reposo</h2>
       <label class="kd">
-        <span class="kd-ust"><span>Sessizlikten sonra uyu</span><b id="vUyku">—</b></span>
+        <span class="kd-ust"><span>Dormirse tras un silencio de</span><b id="vUyku">—</b></span>
         <!-- step 0,5: varsayilan 90 saniye (1,5 dk) ve tam sayi
              adimda kaydirici bunu gosteremiyordu. Math.round ile
              "2 dk" yaziyordu — panel gercekte olmayan bir degeri
@@ -174,20 +173,20 @@
         <input id="kUyku" type="range" min="1" max="15" step="0.5">
       </label>
       <p class="ip">
-        Uykudayken de <b>dinler</b>; ses gelince <b>0,6 saniyede</b>
-        uyanır. Yavaşlatmaz, <b>faturayı</b> düşürür.
+        Dormido <b>sigue escuchando</b> y despierta en <b>0,6 segundos</b>
+        al oír algo. No lo hace más lento y <b>gasta menos cuota</b>.
       </p>
       <div class="kutu-bilgi" id="kotaBilgi">—</div>
     </section>
 
     <section class="kart">
-      <h2>Wifi</h2>
+      <h2>Wi-Fi</h2>
       <div class="satir-arasi">
         <div>
           <b id="wAd">—</b>
           <small id="wGuc">—</small>
         </div>
-        <button id="wDegistir" class="ikincil ince">Değiştir</button>
+        <button id="wDegistir" class="ikincil ince">Cambiar</button>
       </div>
 
       <div id="wPanel" hidden>
@@ -195,19 +194,19 @@
         <div id="wSifreKutu" hidden>
           <label class="kd">
             <span class="kd-ust"><span id="wSecilen">—</span></span>
-            <input id="wSifre" type="password" placeholder="Şifre"
+            <input id="wSifre" type="password" placeholder="Contraseña"
                    autocomplete="off">
           </label>
           <label class="anahtar">
-            <span>Şifreyi göster</span>
+            <span>Mostrar contraseña</span>
             <input id="wGoster" type="checkbox">
           </label>
-          <button id="wBagla" class="birincil genis">Bağlan</button>
+          <button id="wBagla" class="birincil genis">Conectar</button>
         </div>
       </div>
       <p class="ip">
-        Ağa bağlanamazsa kendi ağını açar (“Pati-…”). Telefonla
-        bağlanınca bu sayfa kendiliğinden açılır.
+        Si no puede conectarse crea su propia red (“Pati-…”). Al
+        conectarte con el móvil, esta página se abre sola.
       </p>
     </section>
 
@@ -224,36 +223,35 @@
          ODAK). Anahtar hiç girilmemişse kutu kendiliğinden açılıyor —
          anne o an zaten bunun için gelmiş oluyor. -->
     <section class="kart" id="anahtarKart">
-      <h2>Gemini anahtarı</h2>
+      <h2>Clave de Gemini</h2>
       <div class="satir-arasi">
         <div>
           <b id="aDurum">—</b>
           <small id="aNot">—</small>
         </div>
-        <button id="aDegistir" class="ikincil ince">Değiştir</button>
+        <button id="aDegistir" class="ikincil ince">Cambiar</button>
       </div>
 
       <div id="aPanel" hidden>
         <label class="kd">
-          <span class="kd-ust"><span>Anahtarı yapıştır</span></span>
+          <span class="kd-ust"><span>Pega la clave</span></span>
           <input id="aGiris" type="password" placeholder="AIza…"
                  autocomplete="off" autocapitalize="off" spellcheck="false">
         </label>
         <label class="anahtar">
-          <span>Anahtarı göster</span>
+          <span>Mostrar la clave</span>
           <input id="aGoster" type="checkbox">
         </label>
-        <button id="aKaydet" class="birincil genis">Kaydet</button>
+        <button id="aKaydet" class="birincil genis">Guardar</button>
         <p class="ip">
-          <b>aistudio.google.com/apikey</b> adresinden alınıyor.
-          Tamamını kopyalayıp yapıştırın — yarım kopyalanan anahtar
-          kabul edilmez.
+          Se consigue en <b>aistudio.google.com/apikey</b>.
+          Cópiala entera: una clave a medias no se acepta.
         </p>
       </div>
 
       <p class="ip">
-        Bir kez yazılıyor, Pati'de kalıyor.
-        <b>Fabrika ayarlarına dönmek bunu silmez.</b>
+        Se escribe una vez y se queda en el robot.
+        <b>Restablecer de fábrica no la borra.</b>
       </p>
     </section>
 
@@ -265,18 +263,18 @@
          "Gelişmiş"in içine konmadı: anne bunu bulabilmeli. Ama en üste
          de konmadı — günlük bir iş değil. -->
     <section class="kart">
-      <h2>Güncelleme</h2>
+      <h2>Actualización</h2>
       <div class="satir-arasi">
         <div>
           <b id="gSurum">—</b>
           <small id="gNot">—</small>
         </div>
-        <button id="gBak" class="ikincil ince">Kontrol et</button>
+        <button id="gBak" class="ikincil ince">Comprobar</button>
       </div>
 
       <div id="gYeni" hidden>
         <div class="kutu-bilgi" id="gNotlar">—</div>
-        <button id="gKur" class="birincil genis">Güncelle</button>
+        <button id="gKur" class="birincil genis">Actualizar</button>
       </div>
 
       <div id="gIlerleme" hidden>
@@ -285,65 +283,65 @@
       </div>
 
       <p class="ip">
-        Güncellenirken Pati susar ve kendini yeniden başlatır.
-        <b>Bir dakika kadar sürer.</b> Hafızası ve ayarları korunur.
+        <b>Ojo:</b> por ahora descarga la versión original en turco y
+        borraría tus cambios. No pulses “Actualizar”.
       </p>
     </section>
 
     <section class="kart">
-      <h2>Kişi bilgisi</h2>
+      <h2>Datos personales</h2>
 
       <!-- Adı İKİ TARAF DA değiştirebiliyor: buradan yazılarak, ya da
            konuşma sırasında ("bundan sonra senin adın Osman"). Ayrı bir
            öncelik kuralı yok, son yazılan geçerli.
            Boş bırakmak hata değil, varsayılana döndürüyor. -->
       <label class="kd">
-        <span class="kd-ust"><span>Robotun adı</span></span>
+        <span class="kd-ust"><span>Nombre del robot</span></span>
         <input id="rAd" type="text" placeholder="Pati">
       </label>
-      <p class="ip" id="rAdNot">Konuşma sırasında da değiştirilebilir.</p>
+      <p class="ip" id="rAdNot">También se puede cambiar hablando.</p>
 
       <div class="ikili">
         <label class="kd">
-          <span class="kd-ust"><span>Çocuğun adı</span></span>
+          <span class="kd-ust"><span>Tu nombre</span></span>
           <input id="cAd" type="text" placeholder="—">
         </label>
         <label class="kd kisa">
-          <span class="kd-ust"><span>Yaş</span></span>
-          <input id="cYas" type="number" min="2" max="12" placeholder="—">
+          <span class="kd-ust"><span>Edad</span></span>
+          <input id="cYas" type="number" min="2" max="99" placeholder="—">
         </label>
       </div>
 
       <label class="kd">
-        <span class="kd-ust"><span>Ek bilgi</span></span>
+        <span class="kd-ust"><span>Más datos</span></span>
         <textarea id="cEk" rows="3"
-          placeholder="Kedisinin adı… sevdikleri… akşam sekizde diş fırçalaması…"></textarea>
+          placeholder="Tu gato… lo que te gusta… tus horarios…"></textarea>
       </label>
       <!-- Sistem promptu ebeveyne açılmıyor. Kişilik kuralları ölçülerek
            bulundu (soru kuralı: %9 → %86) ve serbest metin onları
            seyreltiyor. Buradan yazılanlar kuralların YERİNE geçmiyor,
            ayrı bir başlık altında yanına ekleniyor. -->
       <p class="ip">
-        <b>Bilgi</b> olarak verilir, sonraki konuşmada geçerli olur.
-        Karakteri değişmez.
+        Se le pasa como <b>información</b> y cuenta desde la próxima
+        conversación. No cambia su carácter.
       </p>
     </section>
 
     <section class="kart">
       <h2>
-        Hafıza
-        <button id="hepsiniSil" class="tehlike ince">Tümünü sil</button>
+        Memoria
+        <button id="hepsiniSil" class="tehlike ince">Borrar todo</button>
       </h2>
       <div id="hListe" class="liste"></div>
       <p class="ip">
-        Konuşmalardan kendi çıkardı. Yanlış olanı sil; yenisini
-        sonraki konuşmada öğrenir.
+        Lo ha deducido él de las conversaciones. Borra lo que esté mal;
+        lo nuevo lo aprende hablando.
       </p>
     </section>
 
     <details class="kart gelismis">
-      <summary>Gelişmiş</summary>
-      <button class="tehlike genis" id="fabrika">Fabrika ayarlarına dön</button>
+      <summary>Avanzado</summary>
+      <button class="tehlike genis" id="fabrika">Restablecer de fábrica</button>
       <!-- Sürüm yazısı buradan Güncelleme kartına taşındı: sürümün
            tek bir yerde görünmesi gerekiyor ve doğru yer, "yeni sürüm
            var mı" sorusunun sorulduğu yer. -->

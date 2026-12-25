@@ -215,7 +215,7 @@ void kontrol_gorevi(void*)
     std::string govde;
     if (!manifesti_cek(govde)) {
         durum_yaz(GuncellemeDurumu::Hata,
-                  "Güncelleme sunucusuna ulaşılamadı");
+                  "No se llega al servidor de actualizaciones");
         g_mesgul.store(false);
         vTaskDelete(nullptr);
         return;
@@ -223,7 +223,7 @@ void kontrol_gorevi(void*)
 
     cJSON* k = cJSON_Parse(govde.c_str());
     if (k == nullptr) {
-        durum_yaz(GuncellemeDurumu::Hata, "Güncelleme bilgisi okunamadı");
+        durum_yaz(GuncellemeDurumu::Hata, "No se pudo leer la información");
         g_mesgul.store(false);
         vTaskDelete(nullptr);
         return;
@@ -242,7 +242,7 @@ void kontrol_gorevi(void*)
     const std::string yerel = guncelleme_surumu();
 
     if (uzak_surum.empty() || bin.empty()) {
-        durum_yaz(GuncellemeDurumu::Hata, "Güncelleme bilgisi eksik");
+        durum_yaz(GuncellemeDurumu::Hata, "Información incompleta");
         g_mesgul.store(false);
         vTaskDelete(nullptr);
         return;
@@ -254,7 +254,7 @@ void kontrol_gorevi(void*)
     // degistirebilirdi — denetim cihazda.
     if (bin.rfind("https://", 0) != 0) {
         ESP_LOGE(ETIKET, "bin adresi https degil: %s", bin.c_str());
-        durum_yaz(GuncellemeDurumu::Hata, "Güncelleme adresi güvenli değil");
+        durum_yaz(GuncellemeDurumu::Hata, "La dirección de actualización no es segura");
         g_mesgul.store(false);
         vTaskDelete(nullptr);
         return;
@@ -330,7 +330,7 @@ void indirme_gorevi(void*)
     esp_err_t s = esp_https_ota_begin(&ota, &tutamac);
     if (s != ESP_OK || tutamac == nullptr) {
         ESP_LOGE(ETIKET, "baslatilamadi: %s", esp_err_to_name(s));
-        durum_yaz(GuncellemeDurumu::Hata, "Dosya indirilemedi");
+        durum_yaz(GuncellemeDurumu::Hata, "No se pudo descargar el archivo");
         g_mesgul.store(false);
         vTaskDelete(nullptr);
         return;
@@ -349,7 +349,7 @@ void indirme_gorevi(void*)
                      beklenen_surum.c_str(), inen.version);
             esp_https_ota_abort(tutamac);
             durum_yaz(GuncellemeDurumu::Hata,
-                      "İndirilen dosya beklenen sürüm değil");
+                      "El archivo no es la versión esperada");
             g_mesgul.store(false);
             vTaskDelete(nullptr);
             return;
@@ -373,7 +373,7 @@ void indirme_gorevi(void*)
     if (s != ESP_OK) {
         ESP_LOGE(ETIKET, "indirme basarisiz: %s", esp_err_to_name(s));
         esp_https_ota_abort(tutamac);
-        durum_yaz(GuncellemeDurumu::Hata, "İndirme yarıda kaldı");
+        durum_yaz(GuncellemeDurumu::Hata, "Descarga interrumpida");
         g_mesgul.store(false);
         vTaskDelete(nullptr);
         return;
@@ -385,8 +385,8 @@ void indirme_gorevi(void*)
         // SHA256'si tutmadi, yani dosya bozuk indi. ESKI YAPI DURUYOR,
         // cihaz hala calisiyor.
         ESP_LOGE(ETIKET, "dogrulanamadi: %s", esp_err_to_name(s));
-        durum_yaz(GuncellemeDurumu::Hata, "Dosya bozuk indi — Pati eski "
-                                          "sürümde kaldı");
+        durum_yaz(GuncellemeDurumu::Hata, "Archivo dañado: se queda la versión "
+                                          "anterior");
         g_mesgul.store(false);
         vTaskDelete(nullptr);
         return;
@@ -442,7 +442,7 @@ esp_err_t guncelleme_baslat()
 void guncelleme_kontrol_et()
 {
     if (ag_durumu() != AgDurumu::Bagli) {
-        durum_yaz(GuncellemeDurumu::Hata, "Önce ağa bağlanması gerekiyor");
+        durum_yaz(GuncellemeDurumu::Hata, "Primero tiene que estar en una red");
         return;
     }
     if (g_mesgul.exchange(true)) return;   // zaten bir is suruyor
@@ -450,7 +450,7 @@ void guncelleme_kontrol_et()
     if (xTaskCreate(kontrol_gorevi, "pati_gun_k", YIGIT, nullptr, 3, nullptr)
         != pdPASS) {
         g_mesgul.store(false);
-        durum_yaz(GuncellemeDurumu::Hata, "Şu an bakılamıyor");
+        durum_yaz(GuncellemeDurumu::Hata, "Ahora no se puede comprobar");
     }
 }
 
@@ -461,7 +461,7 @@ void guncelleme_indir()
         if (g_durum != GuncellemeDurumu::Var || g_bin_adresi.empty()) return;
     }
     if (ag_durumu() != AgDurumu::Bagli) {
-        durum_yaz(GuncellemeDurumu::Hata, "Önce ağa bağlanması gerekiyor");
+        durum_yaz(GuncellemeDurumu::Hata, "Primero tiene que estar en una red");
         return;
     }
 
@@ -469,13 +469,13 @@ void guncelleme_indir()
     //
     // Yalnizca ESKI bolum tablosuyla yuklenmis bir kartta olur (OTA'siz
     // tek uygulama). Denetlemezsek esp_https_ota_begin basarisiz olur ve
-    // panel "Dosya indirilemedi" yazar — yani AG sorunu gibi gorunur.
+    // panel "No se pudo descargar el archivo" yazar — yani AG sorunu gibi gorunur.
     // Oysa sebep flash'in duzeni ve caresi kablo; ag ne kadar
     // beklenirse beklensin duzelmez.
     if (esp_ota_get_next_update_partition(nullptr) == nullptr) {
         durum_yaz(GuncellemeDurumu::Hata,
-                  "Bu Pati panelden güncellenemiyor — kabloyla yüklenmesi "
-                  "gerekiyor");
+                  "Este robot no se puede actualizar desde aquí: hay que grabarlo "
+                  "por cable");
         return;
     }
 
@@ -487,7 +487,7 @@ void guncelleme_indir()
     if (xTaskCreate(indirme_gorevi, "pati_gun_i", YIGIT, nullptr, 3, nullptr)
         != pdPASS) {
         g_mesgul.store(false);
-        durum_yaz(GuncellemeDurumu::Hata, "Şu an indirilemiyor");
+        durum_yaz(GuncellemeDurumu::Hata, "Ahora no se puede descargar");
     }
 }
 

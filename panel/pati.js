@@ -180,7 +180,7 @@ const tarayiciSes = new TarayiciSes((pcm) => {
 // sessizligin sebebini bilsin diye guc notuna yaziliyor.
 tarayiciSes.susturmaGeri = (sussun) => {
   if (!D.calisiyor) return;
-  gucNot(sussun ? 'Pati konuşuyor · mikrofon kapalı' : 'dinliyor');
+  gucNot(sussun ? 'hablando · micrófono cerrado' : 'escuchando');
 };
 
 // ---------------------------------------------------------------------------
@@ -253,7 +253,7 @@ async function reste_cevir(nesne) {
       // Robotta panel YOK: ayarlanan ses robotun kendi
       // hoparlorunden zaten duyulacak. Sahte bir dugme birakmak
       // yerine kullaniciya soyluyoruz.
-      tost('Ses, Pati bir sonraki cümlesinde duyulacak');
+      tost('Se oirá en su próxima frase');
       return null;
     case 'baslat':
     case 'durdur':
@@ -310,7 +310,7 @@ function tezgah_komut(nesne) {
             : '',
         };
         anahtarYaz();
-        tost(d === 'gecerli' ? 'Anahtar çalışıyor ✓' : 'Anahtar kabul edilmedi',
+        tost(d === 'gecerli' ? 'La clave funciona ✓' : 'Clave no aceptada',
              d !== 'gecerli');
       });
 
@@ -350,12 +350,12 @@ function gonder(nesne) {
       .then((c) => {
         if (c && !c.ok) {
           return c.json().catch(() => ({})).then((h) => {
-            tost(h.hata || 'kaydedilemedi', true);
+            tost(h.hata || 'no se pudo guardar', true);
           });
         }
         return null;
       })
-      .catch(() => tost('Pati\'ye ulaşılamadı', true));
+      .catch(() => tost('No se pudo contactar con el robot', true));
     return true;
   }
   // Tezgahta anahtar ve guncelleme sunucuya GITMIYOR, burada taklit
@@ -497,11 +497,11 @@ document.addEventListener('visibilitychange', async () => {
     if (await tarayiciSes.tazele()) {
       tarayiciSes.hiz = D.hiz;
       gonder({ tip: 'ses_kanali', ac: true });
-      tost('mikrofon yeniden bağlandı');
+      tost('micrófono reconectado');
     }
   } catch {
     // Izin gercekten iptal edilmis olabilir; kullanici gorsun.
-    tost('mikrofon izni gerekiyor · Pati’yi durdurup başlat', true);
+    tost('falta permiso de micrófono · apaga y enciende', true);
   }
 });
 
@@ -606,7 +606,7 @@ function mesaj(m) {
     case 'ses_durum':
       // Onizleme caliyor mu — dugmeyi kilitlemek icin.
       $('#dene').disabled = !!m.calisiyor;
-      $('#dene').textContent = m.calisiyor ? 'çalıyor…' : 'Dinle';
+      $('#dene').textContent = m.calisiyor ? 'sonando…' : 'Escuchar';
       break;
 
     case 'uyku':
@@ -682,10 +682,10 @@ function seritGuncelle() {
   // bir anligina kopunca sayfa asagi yukari kaymasin.
   serit.className = 'ornek-serit' + (ROBOT ? ' ucan' : '');
   serit.textContent = ROBOT
-    ? 'Pati’ye ulaşılamıyor — bağlantı koptu'
+    ? 'No se llega al robot: conexión perdida'
     : (TAKIM_ADI === 'normal'
-        ? 'örnek veri · Pati çalışmıyor'
-        : `örnek veri: ${TAKIM_ADI} · Pati çalışmıyor`);
+        ? 'datos de ejemplo · robot apagado'
+        : `datos de ejemplo: ${TAKIM_ADI} · robot apagado`);
   document.body.prepend(serit);
   // Surum yazisi artik Guncelleme kartinda ve guncellemeYaz() yaziyor.
   // Iki yerden birden yazilsaydi biri otekini eziyordu.
@@ -703,22 +703,22 @@ function gucNot(yazi, hata = false) {
 
 function gucYaz() {
   const d = $('#guc');
-  d.textContent = D.calisiyor ? 'Pati’yi durdur' : 'Pati’yi başlat';
+  d.textContent = D.calisiyor ? 'Apagar' : 'Encender';
   d.classList.toggle('calisiyor', D.calisiyor);
   d.disabled = !D.canli;
   if (!D.canli) {
-    gucNot('Pati çalışmıyor · önizleme');
+    gucNot('robot apagado · vista previa');
   } else if (D.calisiyor) {
     // Uyku ayri yaziliyor: iki yazi da "dinliyor" derse robotun
     // uyudugu hicbir yerden anlasilmiyor (tek isaret gozlerdi).
-    gucNot(D.uyuyor ? 'uyuyor · konuşunca uyanır'
-                    : (YEREL ? 'konuşabilirsin' : 'dinliyor'));
+    gucNot(D.uyuyor ? 'durmiendo · háblale para despertarlo'
+                    : (YEREL ? 'ya puedes hablar' : 'escuchando'));
   } else if (!GUVENLI) {
     // Bu, telefondan denerken karsilasilan tek gercek engel.
-    gucNot('konuşmak için https gerekiyor · PAYLAS.bat', true);
+    gucNot('para hablar hace falta https · PAYLAS.bat', true);
   } else {
-    gucNot(YEREL ? 'bilgisayarın mikrofonu'
-                 : 'bu cihazın mikrofonu · izin istenecek');
+    gucNot(YEREL ? 'micrófono del ordenador'
+                 : 'micrófono de este aparato · pedirá permiso');
   }
 }
 
@@ -740,21 +740,21 @@ $('#guc').addEventListener('click', async () => {
   // kutusuyla ugrasirken Gemini oturumu bos calisir ve para yakar.
   if (!YEREL) {
     if (!GUVENLI) {
-      gucNot('bu adreste mikrofon kapalı · https gerekiyor', true);
+      gucNot('micrófono bloqueado aquí · hace falta https', true);
       return;
     }
-    gucNot('mikrofon izni…');
+    gucNot('permiso de micrófono…');
     try {
       await tarayiciSes.ac();
     } catch (e) {
-      gucNot('mikrofon izni verilmedi', true);
+      gucNot('permiso de micrófono denegado', true);
       return;
     }
     tarayiciSes.hiz = D.hiz;
     gonder({ tip: 'ses_kanali', ac: true });
   }
 
-  gucNot('bağlanıyor…');
+  gucNot('conectando…');
   gonder({ tip: 'baslat', mod: YEREL ? 'ses' : 'tarayici' });
 });
 
@@ -765,18 +765,18 @@ $('#guc').addEventListener('click', async () => {
 function durumYaz() {
   const s = $('#durumYazi');
   if (!D.canli) {
-    s.textContent = 'önizleme';
+    s.textContent = 'vista previa';
     s.className = '';
   } else if (!D.calisiyor) {
-    s.textContent = 'hazır';
+    s.textContent = 'listo';
     s.className = 'iyi';
   } else if (D.uyuyor) {
     // Uykuda soket kapali: ses gitmiyor, ucret islemiyor. Konusunca
     // ~0,6 saniyede uyaniyor, o yuzden bu bir ariza degil.
-    s.textContent = 'uyuyor · konuşunca uyanır';
+    s.textContent = 'durmiendo · háblale para despertarlo';
     s.className = 'iyi';
   } else {
-    s.textContent = D.konusuyor ? 'konuşuyor' : 'dinliyor';
+    s.textContent = D.konusuyor ? 'hablando' : 'escuchando';
     s.className = 'iyi';
   }
   $('#dWifi').textContent = D.wifi.ad;
@@ -792,7 +792,7 @@ function durumYaz() {
 
   const gonderSeviye = geciktir(250, () => {
     if (!gonder({ tip: 'ses_seviyesi', deger: D.seviye })) return;
-    tost('Ses seviyesi ✓');
+    tost('Volumen ✓');
   });
 
   k.addEventListener('input', () => {
@@ -818,7 +818,7 @@ function seviyeYaz() {
 
   const gonderHiz = geciktir(250, () => {
     if (!gonder({ tip: 'ses_ayarla', ses: D.sesAdi, hiz: D.hiz })) return;
-    tost(D.konusuyor ? 'Tizlik ✓ · cümlesini bitirince' : 'Tizlik ✓');
+    tost(D.konusuyor ? 'Tono ✓ · al terminar la frase' : 'Tono ✓');
   });
 
   k.addEventListener('input', () => {
@@ -848,8 +848,8 @@ function seslerYaz() {
 $('#sSes').addEventListener('change', (e) => {
   D.sesAdi = e.target.value;
   if (gonder({ tip: 'ses_ayarla', ses: D.sesAdi, hiz: D.hiz })) {
-    tost(D.konusuyor ? `Ses: ${D.sesAdi} · cümlesini bitirince`
-                     : `Ses: ${D.sesAdi} ✓`);
+    tost(D.konusuyor ? `Voz: ${D.sesAdi} · al terminar la frase`
+                     : `Voz: ${D.sesAdi} ✓`);
   }
 });
 
@@ -857,10 +857,10 @@ $('#sSes').addEventListener('change', (e) => {
 // ses TARAYICIYA geliyor (pati.py _OnizlemeTarayiciHoparlor) — yoksa
 // ayarladigin sesi duyamazdin.
 $('#dene').addEventListener('click', async () => {
-  if (!D.canli) { tost('Pati çalışmıyor', true); return; }
+  if (!D.canli) { tost('El robot está apagado', true); return; }
   if (!YEREL && !tarayiciSes.acik) {
-    if (!GUVENLI) { tost('https gerekiyor · PAYLAS.bat', true); return; }
-    try { await tarayiciSes.ac(); } catch { tost('mikrofon izni gerekli', true); return; }
+    if (!GUVENLI) { tost('hace falta https · PAYLAS.bat', true); return; }
+    try { await tarayiciSes.ac(); } catch { tost('falta permiso de micrófono', true); return; }
     gonder({ tip: 'ses_kanali', ac: true });
   }
   tarayiciSes.hiz = D.hiz;
@@ -891,25 +891,25 @@ $('#sozKesme').addEventListener('change', (e) => {
   D.sozKesme = e.target.checked;
   tarayiciSes.yarimDubleks = !D.sozKesme;
   if (gonder({ tip: 'soz_kesme', acik: D.sozKesme })) {
-    tost(D.sozKesme ? 'Söz kesme açık · kulaklık tak' : 'Söz kesme kapalı');
+    tost(D.sozKesme ? 'Interrupción activada · ponte auriculares' : 'Interrupción desactivada');
   }
 });
 
 function gecikmeGonder(yaziMetni) {
   if (gonder({ tip: 'gecikme_ayar', vad: D.vad, yuz: D.yuz })) {
-    tost(D.calisiyor ? `${yaziMetni} ✓ · cümlesini bitirince`
+    tost(D.calisiyor ? `${yaziMetni} ✓ · al terminar la frase`
                      : `${yaziMetni} ✓`);
   }
 }
 
 $('#vadSecim').addEventListener('change', (e) => {
   D.vad = e.target.value;
-  gecikmeGonder('Cevap hızı');
+  gecikmeGonder('Rapidez de respuesta');
 });
 
 $('#yuzAcik').addEventListener('change', (e) => {
   D.yuz = e.target.checked;
-  gecikmeGonder(D.yuz ? 'Gözler açık' : 'Gözler kapalı');
+  gecikmeGonder(D.yuz ? 'Emociones activadas' : 'Emociones desactivadas');
 });
 
 // ---------------------------------------------------------------------------
@@ -919,7 +919,7 @@ $('#yuzAcik').addEventListener('change', (e) => {
 {
   const k = $('#kUyku');
   const gonderUyku = geciktir(250, () => {
-    if (gonder({ tip: 'uyku', dakika: D.uyku })) tost('Uyku süresi ✓');
+    if (gonder({ tip: 'uyku', dakika: D.uyku })) tost('Tiempo de reposo ✓');
   });
   k.addEventListener('input', () => {
     D.uyku = parseFloat(k.value);
@@ -932,7 +932,7 @@ $('#yuzAcik').addEventListener('change', (e) => {
 // "1,5 dk" — Turkce ondalik virgul. Tam sayida virgul gosterilmiyor.
 function uykuYazisi(dk) {
   return (Number.isInteger(dk) ? dk : dk.toFixed(1).replace('.', ','))
-         + ' dk';
+         + ' min';
 }
 
 function uykuYaz() {
@@ -942,12 +942,12 @@ function uykuYaz() {
 }
 
 function kotaYaz() {
-  $('#dBugun').textContent = `${Math.round(D.kota.bugunDk)} dk`;
-  $('#dAy').textContent = `${Math.round(D.kota.ayDk)} dk`;
+  $('#dBugun').textContent = `${Math.round(D.kota.bugunDk)} min`;
+  $('#dAy').textContent = `${Math.round(D.kota.ayDk)} min`;
   $('#kotaBilgi').innerHTML =
-    `Bu ay <b>${Math.round(D.kota.ayDk)} dakika</b> · tahmini ` +
+    `Este mes <b>${Math.round(D.kota.ayDk)} minutos</b> · estimado ` +
     `<b>${(D.kota.tahminUsd || 0).toFixed(2)} $</b>. ` +
-    `Uyurken ücret işlemez.`;
+    `Dormido no consume.`;
 }
 
 // ---------------------------------------------------------------------------
@@ -965,12 +965,12 @@ function wifiYaz() {
   $('#wAd').textContent = D.wifi.ad;
   const s = $('#wGuc');
   s.textContent = D.bagli
-    ? `sinyal ${cubuk(D.wifi.guc)}`
+    ? `señal ${cubuk(D.wifi.guc)}`
     : (D.kurulum
         // Kurulum modunda ebeveyn ZATEN Pati'nin agina bagli ve tam
         // bunu yapmaya gelmis; "Değiştir"e yonlendirmek dogru is.
-        ? 'Pati kendi ağını açtı · aşağıdan ev wifi’sini seç'
-        : 'ağa bağlı değil · “Değiştir”e dokun');
+        ? 'Ha creado su propia red · elige abajo tu Wi-Fi'
+        : 'sin red · toca “Cambiar”');
   s.classList.toggle('dikkat', !D.bagli);
 }
 
@@ -981,7 +981,7 @@ async function wifiPaneliAc() {
   p.hidden = false;
   $('#wSifreKutu').hidden = true;
   const liste = $('#wListe');
-  liste.innerHTML = '<div class="bos-yazi">Ağlar aranıyor…</div>';
+  liste.innerHTML = '<div class="bos-yazi">Buscando redes…</div>';
 
   // Robotta GERCEK tarama; tezgahta ornek liste (bilgisayarda
   // yonetilecek wifi yongasi yok).
@@ -994,8 +994,8 @@ async function wifiPaneliAc() {
       aglar = [];
     }
     if (!aglar.length) {
-      liste.innerHTML = '<div class="bos-yazi">Ağ bulunamadı. ' +
-                        'Pati’yi routera yaklaştırıp tekrar dene.</div>';
+      liste.innerHTML = '<div class="bos-yazi">No hay redes. ' +
+                        'Acerca el robot al router y prueba otra vez.</div>';
       return;
     }
   } else {
@@ -1011,7 +1011,7 @@ async function wifiPaneliAc() {
     d.querySelector('.metin').textContent = a.ad;
     d.addEventListener('click', () => {
       secilenAg = a;
-      $('#wSecilen').textContent = `${a.ad} şifresi`;
+      $('#wSecilen').textContent = `Contraseña de ${a.ad}`;
       $('#wSifreKutu').hidden = false;
       $('#wSifre').value = '';
       $('#wSifre').focus();
@@ -1053,9 +1053,9 @@ function adresiYaz(ip) {
   k.className = 'yeni-adres';
 
   const baslik = document.createElement('b');
-  baslik.textContent = 'Pati ev ağına geçti ✓';
+  baslik.textContent = 'El robot ya está en tu Wi-Fi ✓';
   const p1 = document.createElement('p');
-  p1.textContent = 'Telefonunu ev wifi’sine bağla, sonra tarayıcıya yaz:';
+  p1.textContent = 'Conecta el móvil a tu Wi-Fi y escribe en el navegador:';
   const adres = document.createElement('p');
   adres.className = 'adres';
   adres.textContent = 'pati.local';
@@ -1064,12 +1064,12 @@ function adresiYaz(ip) {
   if (gercek) {
     const p2 = document.createElement('p');
     p2.className = 'ip';
-    p2.textContent = `açılmazsa: ${gercek}`;
+    p2.textContent = `si no abre: ${gercek}`;
     k.append(p2);
   }
   const p3 = document.createElement('p');
   p3.className = 'ip';
-  p3.textContent = 'Ayarlara bundan sonra bu adresten girilecek — not al.';
+  p3.textContent = 'Desde ahora los ajustes están en esta dirección: apúntala.';
   k.append(p3);
 
   document.body.prepend(k);
@@ -1079,7 +1079,7 @@ function adresiYaz(ip) {
 $('#wBagla').addEventListener('click', async () => {
   if (!secilenAg) return;
   const sifre = $('#wSifre').value;
-  if (secilenAg.kilit && !sifre) { tost('Şifre boş', true); return; }
+  if (secilenAg.kilit && !sifre) { tost('Falta la contraseña', true); return; }
 
   if (!ROBOT) {
     // Tezgah: yonetilecek wifi yongasi yok, akisi gostermek icin.
@@ -1088,13 +1088,13 @@ $('#wBagla').addEventListener('click', async () => {
     wifiYaz();
     durumYaz();
     $('#wPanel').hidden = true;
-    tost(`${secilenAg.ad} · bağlandı ✓`);
+    tost(`${secilenAg.ad} · conectado ✓`);
     return;
   }
 
   const dugme = $('#wBagla');
   dugme.disabled = true;
-  dugme.textContent = 'Bağlanıyor…';
+  dugme.textContent = 'Conectando…';
   try {
     const c = await fetch('/api/wifi', {
       method: 'POST',
@@ -1104,7 +1104,7 @@ $('#wBagla').addEventListener('click', async () => {
     const h = await c.json().catch(() => ({}));
     if (c.ok) {
       $('#wPanel').hidden = true;
-      tost(`${secilenAg.ad} · bağlandı ✓`);
+      tost(`${secilenAg.ad} · conectado ✓`);
       // Kurulum modundaysak Pati'nin agi kapaniyor ve telefon ev
       // agina donuyor; sayfa artik ulasilamaz. Bunu SOYLEMEK sart,
       // yoksa "sayfa dondu" saniiliyor.
@@ -1118,15 +1118,15 @@ $('#wBagla').addEventListener('click', async () => {
       robot_yokla();
     } else {
       // Sebebi firmware soyluyor: sifre yanlis mi, ag menzil disi mi.
-      tost(h.hata || 'bağlanılamadı', true);
+      tost(h.hata || 'no se pudo conectar', true);
     }
   } catch {
     // Kurulum modunda BASARILI baglanti da bu dala dusebiliyor: AP
     // kapaninca istek yarida kaliyor. O yuzden hata degil bilgi.
-    tost('Pati ağı kapandı — ev wifi’sine geç ve sayfayı yenile');
+    tost('La red del robot se ha cerrado: pasa a tu Wi-Fi y recarga');
   } finally {
     dugme.disabled = false;
-    dugme.textContent = 'Bağlan';
+    dugme.textContent = 'Conectar';
   }
 });
 
@@ -1164,36 +1164,36 @@ $('#wBagla').addEventListener('click', async () => {
 const ANAHTAR_HALI = {
   yok: {
     agir: true,
-    rozet: 'Anahtar girilmedi',
-    baslik: 'Pati’nin Gemini anahtarı gerekiyor',
-    yazi: 'Pati konuşmak için Google’ın servisini kullanıyor. '
-        + 'aistudio.google.com/apikey adresinden bir anahtar alıp '
-        + 'aşağıya yapıştırın. Bir kez yapılıyor.',
+    rozet: 'Falta la clave',
+    baslik: 'El robot necesita una clave de Gemini',
+    yazi: 'Para hablar usa el servicio de Google. '
+        + 'Consigue una clave en aistudio.google.com/apikey y '
+        + 'pégala abajo. Solo se hace una vez.',
   },
   gecersiz: {
     agir: true,
-    rozet: 'Anahtar geçersiz',
-    baslik: 'Google anahtarı kabul etmiyor',
-    yazi: 'Anahtar yanlış, iptal edilmiş ya da süresi geçmiş olabilir. '
-        + 'aistudio.google.com/apikey adresinden yeni bir tane alıp '
-        + 'yazın. Pati o zamana kadar konuşamaz.',
+    rozet: 'Clave no válida',
+    baslik: 'Google no acepta la clave',
+    yazi: 'Puede estar mal escrita, anulada o caducada. '
+        + 'Saca una nueva en aistudio.google.com/apikey y '
+        + 'guárdala. Hasta entonces no puede hablar.',
   },
   kota: {
     agir: false,
-    rozet: 'Kota doldu',
-    baslik: 'Google kotası dolmuş görünüyor',
-    yazi: 'Anahtar çalışıyor ama Google şu an istek kabul etmiyor: '
-        + 'ücretsiz kota bitmiş ya da hesapta bakiye kalmamış olabilir. '
-        + 'Google hesabına bakiye yükleyin, ya da başka bir anahtar yazın. '
-        + 'Geçici bir hız sınırıysa kendiliğinden düzelir.',
+    rozet: 'Cuota agotada',
+    baslik: 'Parece que se ha agotado la cuota de Google',
+    yazi: 'La clave funciona, pero Google no acepta peticiones ahora: '
+        + 'puede haberse acabado la cuota gratuita. '
+        + 'Si es un límite por minuto, se arregla solo; si es el diario, '
+        + 'hay que esperar.',
   },
   ulasilamadi: {
     agir: false,
-    rozet: 'Anahtar denenemedi',
-    baslik: 'Google’a ulaşılamıyor',
-    yazi: 'Anahtarın durumu şu an öğrenilemiyor — internet bağlantısı '
-        + 'kopmuş olabilir. Bu anahtarla ilgili değil; bağlantı '
-        + 'gelince kendiliğinden düzelir.',
+    rozet: 'No se pudo probar la clave',
+    baslik: 'No se llega a Google',
+    yazi: 'Ahora no se puede comprobar la clave: quizá no hay '
+        + 'internet. No es culpa de la clave; se arregla solo '
+        + 'cuando vuelva la conexión.',
   },
 };
 
@@ -1203,11 +1203,11 @@ function anahtarYaz() {
 
   // --- kartin kendi satiri
   if (a.durum === 'gecerli') {
-    $('#aDurum').textContent = 'Anahtar çalışıyor';
-    $('#aNot').textContent = a.kuyruk ? `…${a.kuyruk} ile biten` : '';
+    $('#aDurum').textContent = 'La clave funciona';
+    $('#aNot').textContent = a.kuyruk ? `termina en …${a.kuyruk}` : '';
   } else if (a.durum === 'bilinmiyor') {
-    $('#aDurum').textContent = a.var ? 'Anahtar yazılı' : 'Anahtar yok';
-    $('#aNot').textContent = a.var ? 'henüz denenmedi' : '';
+    $('#aDurum').textContent = a.var ? 'Clave guardada' : 'Sin clave';
+    $('#aNot').textContent = a.var ? 'sin probar todavía' : '';
   } else if (hal) {
     $('#aDurum').textContent = hal.rozet;
     // Google'in kendi cumlesi (Ingilizce). Anneye yazilmis bir metin
@@ -1251,7 +1251,7 @@ $('#aGoster').addEventListener('change', (e) => {
 
 $('#aKaydet').addEventListener('click', () => {
   const deger = $('#aGiris').value.trim();
-  if (!deger) { tost('Önce anahtarı yapıştırın', true); return; }
+  if (!deger) { tost('Primero pega la clave', true); return; }
 
   // Iyimser gosterim: durum HEMEN "deneniyor"a geciyor. Firmware
   // sinamayi arka planda yapiyor ve sonuc iki saniyelik yoklamayla
@@ -1263,7 +1263,7 @@ $('#aKaydet').addEventListener('click', () => {
   $('#aPanel').hidden = true;
 
   if (gonder({ tip: 'anahtar_yaz', deger })) {
-    tost('Anahtar kaydedildi · deneniyor');
+    tost('Clave guardada · comprobando');
   }
 });
 
@@ -1281,17 +1281,17 @@ $('#aKaydet').addEventListener('click', () => {
 
 const GUNCELLEME_YAZI = {
   bos: '',
-  bakiliyor: 'bakılıyor…',
-  guncel: 'en son sürüm',
-  var: 'yeni sürüm var',
-  iniyor: 'indiriliyor…',
-  bitti: 'yeniden başlıyor…',
+  bakiliyor: 'comprobando…',
+  guncel: 'al día',
+  var: 'hay versión nueva',
+  iniyor: 'descargando…',
+  bitti: 'reiniciando…',
 };
 
 function guncellemeYaz() {
   const g = D.guncelleme;
 
-  $('#gSurum').textContent = g.suAnki ? `Sürüm ${g.suAnki}` : '—';
+  $('#gSurum').textContent = g.suAnki ? `Versión ${g.suAnki}` : '—';
   $('#gNot').textContent = g.hata || GUNCELLEME_YAZI[g.durum] || '';
   $('#gNot').className = g.hata ? 'dikkat' : '';
 
@@ -1301,7 +1301,7 @@ function guncellemeYaz() {
   if (yeniVar) {
     $('#gNotlar').textContent = g.notlar
       ? `${g.yeni} · ${g.notlar}`
-      : `${g.yeni} sürümüne güncellenecek.`;
+      : `Se actualizará a la ${g.yeni}.`;
   }
 
   // Ilerleme cubugu. "bitti"de de duruyor ve %100 gosteriyor: cihaz
@@ -1312,9 +1312,9 @@ function guncellemeYaz() {
   if (iniyor) {
     $('#gCubuk').style.width = `${g.yuzde || 0}%`;
     $('#gYuzde').textContent = g.durum === 'bitti'
-      ? 'Yazıldı · Pati yeniden başlıyor. Bu sayfa birazdan kendiliğinden '
-        + 'geri gelir.'
-      : `%${g.yuzde || 0} indi · Pati’nin fişini çekmeyin.`;
+      ? 'Instalado · el robot se reinicia. Esta página volverá '
+        + 'sola en un momento.'
+      : `${g.yuzde || 0}% descargado · no desenchufes el robot.`;
   }
 
   // Indirme sirasinda iki dugme de kilitli: ikinci bir indirme ayni
@@ -1323,7 +1323,7 @@ function guncellemeYaz() {
   const mesgul = g.durum === 'bakiliyor' || iniyor;
   $('#gBak').disabled = mesgul;
   $('#gKur').disabled = mesgul;
-  $('#gBak').textContent = g.durum === 'bakiliyor' ? 'bakılıyor…' : 'Kontrol et';
+  $('#gBak').textContent = g.durum === 'bakiliyor' ? 'comprobando…' : 'Comprobar';
 }
 
 $('#gBak').addEventListener('click', () => {
@@ -1333,8 +1333,8 @@ $('#gBak').addEventListener('click', () => {
 });
 
 $('#gKur').addEventListener('click', () => {
-  if (!confirm('Pati güncellensin mi?\n\nBir dakika kadar susar ve '
-             + 'yeniden başlar. Hafızası ve ayarları korunur.')) return;
+  if (!confirm('¿Actualizar el robot?\n\nOjo: instala la versión original en turco '
+             + 'y borra tus cambios.')) return;
   D.guncelleme = { ...D.guncelleme, durum: 'iniyor', yuzde: 0, hata: '' };
   guncellemeYaz();
   gonder({ tip: 'guncelleme_kur' });
@@ -1377,10 +1377,10 @@ function cocukYaz() {
   // dogru eki secmek mumkun degil; cumleler adsiz yaziliyor.
   $('#rAdNot').textContent =
     ad === varsayilan
-      ? 'Konuşma sırasında da değiştirilebilir: “bundan sonra senin '
-        + 'adın …”. Buradan da yazılabilir; son yazılan geçerli olur.'
-      : 'Konuşma sırasında yeniden değiştirilebilir. '
-        + `Boş bırakılırsa ${varsayilan} olur.`;
+      ? 'También se puede cambiar hablando: “a partir de ahora te llamas '
+        + '…”. Manda lo último que se escriba.'
+      : 'Se puede volver a cambiar hablando. '
+        + `Si lo dejas vacío será ${varsayilan}.`;
 }
 
 // "change" kullaniliyor, "input" degil: her harfte kayit gondermek hem
@@ -1401,25 +1401,25 @@ $('#rAd').addEventListener('change', (e) => {
   const ad = e.target.value.trim();
   D.robotAdi = ad;
   if (gonder({ tip: 'robot_adi', ad })) {
-    tost(ad ? `Adı “${ad}” · sonraki konuşmada`
-            : `${D.robotAdiVarsayilan || 'Pati'}’ye döndü`);
+    tost(ad ? `Nombre “${ad}” · en la próxima conversación`
+            : `Vuelve a ser ${D.robotAdiVarsayilan || 'Pati'}`);
   }
 });
 
 $('#cAd').addEventListener('change', (e) => {
   D.cocuk.ad = e.target.value.trim();
   if (gonder({ tip: 'cocuk_ayarla', ad: D.cocuk.ad, yas: D.cocuk.yas }))
-    tost('Ad ✓ · sonraki konuşmada');
+    tost('Nombre ✓ · en la próxima conversación');
 });
 $('#cYas').addEventListener('change', (e) => {
   D.cocuk.yas = parseInt(e.target.value, 10) || '';
   if (gonder({ tip: 'cocuk_ayarla', ad: D.cocuk.ad, yas: D.cocuk.yas }))
-    tost('Yaş ✓ · sonraki konuşmada');
+    tost('Edad ✓ · en la próxima conversación');
 });
 $('#cEk').addEventListener('change', (e) => {
   D.ekBilgi = e.target.value;
   if (gonder({ tip: 'ebeveyn_notu', yazi: D.ekBilgi }))
-    tost('Ek bilgi ✓ · sonraki konuşmada');
+    tost('Datos ✓ · en la próxima conversación');
 });
 
 // ---------------------------------------------------------------------------
@@ -1442,7 +1442,7 @@ function hafizaYaz() {
   const l = $('#hListe');
   l.innerHTML = '';
   if (!D.hafiza.length) {
-    l.innerHTML = '<div class="bos-yazi">Henüz bir şey hatırlamıyor.</div>';
+    l.innerHTML = '<div class="bos-yazi">Todavía no recuerda nada.</div>';
     return;
   }
   D.hafiza.forEach((h, i) => {
@@ -1452,13 +1452,13 @@ function hafizaYaz() {
     // ne olacagi bilinmiyor. innerHTML ile basmak sayfayi kirabilir.
     d.innerHTML = `<span class="metin"></span>` +
                   `<span class="kez">${h.kez}×</span>` +
-                  `<button class="sil" title="Sil">×</button>`;
+                  `<button class="sil" title="Borrar">×</button>`;
     d.querySelector('.metin').textContent = h.metin;
     d.querySelector('.sil').addEventListener('click', () => {
       D.hafiza.splice(i, 1);
       hafizaYaz();
       if (h.id != null) gonder({ tip: 'bilgi_sil', id: h.id });
-      tost('Silindi ✓');
+      tost('Borrado ✓');
     });
     l.appendChild(d);
   });
@@ -1466,19 +1466,19 @@ function hafizaYaz() {
 
 $('#hepsiniSil').addEventListener('click', () => {
   // Geri alinamaz: robot cocugu tanimayi birakacak.
-  if (!confirm('Pati bildiği her şeyi unutsun mu?\n\nGeri alınamaz.'))
+  if (!confirm('¿Que olvide todo lo que sabe?\n\nNo se puede deshacer.'))
     return;
   D.hafiza = [];
   hafizaYaz();
   gonder({ tip: 'hafiza_sifirla' });
-  tost('Hafıza silindi');
+  tost('Memoria borrada');
 });
 
 $('#fabrika').addEventListener('click', async () => {
-  if (!confirm('Wifi, hafıza ve ayarların tümü silinsin mi?')) return;
+  if (!confirm('¿Borrar Wi-Fi, memoria y todos los ajustes?')) return;
   if (!ROBOT) {
     gonder({ tip: 'hafiza_sifirla' });
-    tost('Fabrika ayarlarına dönüldü');
+    tost('Restablecido de fábrica');
     return;
   }
   try {
@@ -1486,7 +1486,7 @@ $('#fabrika').addEventListener('click', async () => {
   } catch {
     // Robot yeniden basliyor; istek yarida kalabilir. Beklenen.
   }
-  tost('Pati sıfırlandı ve yeniden başlıyor');
+  tost('Robot restablecido, reiniciando');
 });
 
 // ---------------------------------------------------------------------------

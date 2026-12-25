@@ -242,23 +242,23 @@ esp_err_t aglar_isle(httpd_req_t* r)
 esp_err_t wifi_isle(httpd_req_t* r)
 {
     std::string govde;
-    if (!govde_oku(r, govde)) return hata_yolla(r, "400", "govde okunamadi");
+    if (!govde_oku(r, govde)) return hata_yolla(r, "400", "no se pudo leer la petición");
 
     cJSON* k = cJSON_Parse(govde.c_str());
-    if (k == nullptr) return hata_yolla(r, "400", "bozuk JSON");
+    if (k == nullptr) return hata_yolla(r, "400", "datos mal formados");
     const std::string ad = json_dize(k, "ad");
     const std::string sifre = json_dize(k, "sifre");
     cJSON_Delete(k);
 
-    if (ad.empty()) return hata_yolla(r, "400", "ag adi bos");
+    if (ad.empty()) return hata_yolla(r, "400", "falta el nombre de la red");
 
     const esp_err_t s = ag_kaydet_ve_bagla(ad, sifre);
     if (s != ESP_OK) {
         // Sebebi ebeveyne SOYLE. "Baglanilamadi" tek basina ise
         // yaramiyor; sifre mi yanlis, ag mi menzil disi?
         return hata_yolla(r, "502",
-                          "baglanilamadi — sifre yanlis olabilir ya da ag "
-                          "menzil disinda");
+                          "no se pudo conectar: contraseña incorrecta o red "
+                          "fuera de alcance");
     }
     return json_yolla(r, std::string("{\"tamam\":true,\"ip\":\"") + ag_ip()
                              + "\"}");
@@ -271,10 +271,10 @@ esp_err_t wifi_isle(httpd_req_t* r)
 esp_err_t ayar_isle(httpd_req_t* r)
 {
     std::string govde;
-    if (!govde_oku(r, govde)) return hata_yolla(r, "400", "govde okunamadi");
+    if (!govde_oku(r, govde)) return hata_yolla(r, "400", "no se pudo leer la petición");
 
     cJSON* k = cJSON_Parse(govde.c_str());
-    if (k == nullptr) return hata_yolla(r, "400", "bozuk JSON");
+    if (k == nullptr) return hata_yolla(r, "400", "datos mal formados");
 
     const std::string alan = json_dize(k, "alan");
     bool tamam = true;
@@ -333,7 +333,7 @@ esp_err_t ayar_isle(httpd_req_t* r)
     }
     cJSON_Delete(k);
 
-    if (!tamam) return hata_yolla(r, "400", "bilinmeyen ayar");
+    if (!tamam) return hata_yolla(r, "400", "ajuste desconocido");
     return json_yolla(r, "{\"tamam\":true}");
 }
 
@@ -344,10 +344,10 @@ esp_err_t ayar_isle(httpd_req_t* r)
 esp_err_t hafiza_isle(httpd_req_t* r)
 {
     std::string govde;
-    if (!govde_oku(r, govde)) return hata_yolla(r, "400", "govde okunamadi");
+    if (!govde_oku(r, govde)) return hata_yolla(r, "400", "no se pudo leer la petición");
 
     cJSON* k = cJSON_Parse(govde.c_str());
-    if (k == nullptr) return hata_yolla(r, "400", "bozuk JSON");
+    if (k == nullptr) return hata_yolla(r, "400", "datos mal formados");
 
     const cJSON* hepsi = cJSON_GetObjectItemCaseSensitive(k, "hepsi");
     if (cJSON_IsTrue(hepsi)) {
@@ -423,10 +423,10 @@ void anahtar_gorevi(void*)
 esp_err_t anahtar_isle(httpd_req_t* r)
 {
     std::string govde;
-    if (!govde_oku(r, govde)) return hata_yolla(r, "400", "govde okunamadi");
+    if (!govde_oku(r, govde)) return hata_yolla(r, "400", "no se pudo leer la petición");
 
     cJSON* k = cJSON_Parse(govde.c_str());
-    if (k == nullptr) return hata_yolla(r, "400", "bozuk JSON");
+    if (k == nullptr) return hata_yolla(r, "400", "datos mal formados");
     const std::string yeni = json_dize(k, "deger");
     cJSON_Delete(k);
 
@@ -435,8 +435,8 @@ esp_err_t anahtar_isle(httpd_req_t* r)
         // anneyi ayni yanlisi tekrarlamaya birakir. En sik hata yarim
         // kopyalamak.
         return hata_yolla(r, "400",
-                          "anahtar kabul edilmedi — eksik kopyalanmis "
-                          "olabilir, tamamini yapistirin");
+                          "clave no aceptada: quizá está incompleta, "
+                          "pégala entera");
     }
 
     // Cevap ONCE gidiyor, sinama sonra: bkz. anahtar_gorevi.
@@ -464,10 +464,10 @@ esp_err_t anahtar_isle(httpd_req_t* r)
 esp_err_t guncelleme_isle(httpd_req_t* r)
 {
     std::string govde;
-    if (!govde_oku(r, govde)) return hata_yolla(r, "400", "govde okunamadi");
+    if (!govde_oku(r, govde)) return hata_yolla(r, "400", "no se pudo leer la petición");
 
     cJSON* k = cJSON_Parse(govde.c_str());
-    if (k == nullptr) return hata_yolla(r, "400", "bozuk JSON");
+    if (k == nullptr) return hata_yolla(r, "400", "datos mal formados");
     const std::string is = json_dize(k, "is");
     cJSON_Delete(k);
 
@@ -481,7 +481,7 @@ esp_err_t guncelleme_isle(httpd_req_t* r)
         // tanimiyorsa, kullanici dugmeye basip hicbir sey olmadigini
         // gorur ve sebebini bulamaz.
         ESP_LOGW(ETIKET, "bilinmeyen guncelleme isi: %s", is.c_str());
-        return hata_yolla(r, "400", "bilinmeyen istek");
+        return hata_yolla(r, "400", "petición desconocida");
     }
     return json_yolla(r, "{\"tamam\":true}");
 }
