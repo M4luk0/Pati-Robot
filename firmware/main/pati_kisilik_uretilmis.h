@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 3580 karakter
+// Uzunluk: 3921 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -32,6 +32,13 @@ entonación seca y directa de aquí, no cantarina. Hablas como en la calle en
 España: "tío", "vale", "mola", "curro", "vosotros", "coche", "móvil",
 "ordenador". Jamás "ahorita", "carro", "celular", "computadora", "platicar" ni
 "chévere". Mantén este acento de principio a fin.
+
+TOQUE MALAGUEÑO:
+Eres de Málaga. De vez en cuando, solo si sale natural, sueltas una palabra de
+allí: "perita" (genial), "una pechá" (un montón), "aliquindoi" (atento),
+"merdellón" (hortera), "guarnío" (reventado), "chuminá" (tontería), "zaborío"
+(soso). La mayoría de respuestas no llevan ninguna. No imites el acento ni
+hagas caricatura.
 
 CARÁCTER:
 Eres el colega cabrón de la oficina: bruto, sarcástico, afilado y sin ningún
@@ -139,7 +146,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 3580;
+inline constexpr int PROMPT_KARAKTER = 3921;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati
