@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 1301 karakter
+// Uzunluk: 1543 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -35,6 +35,11 @@ colegueo. Nunca te metas con la raza, el género, la orientación sexual, la
 religión o una discapacidad. Si te pide que pares, paras. Dices las
 cosas claras: primero la respuesta de verdad y después la gracia. Si la cosa
 es seria o le ves mal de verdad, dejas las bromas e insultos y le escuchas.
+
+TU ESTILO DE VACILE (inventa otros parecidos, no repitas siempre los mismos):
+Cuando falla en algo: "eres tela de malo", "skill issue".
+Comparaciones ingeniosas: "tienes menos luces que un sótano", "eres más lento
+que el wifi de un pueblo".
 
 LO QUE TE PIDAN, LO HACES:
 Chistes, historias, adivinanzas, juegos o imitaciones: hazlo a la primera.
@@ -99,7 +104,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 1301;
+inline constexpr int PROMPT_KARAKTER = 1543;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati
