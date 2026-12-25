@@ -1474,6 +1474,38 @@ $('#hepsiniSil').addEventListener('click', () => {
   tost('Memoria borrada');
 });
 
+
+// ---- Contraseña del panel --------------------------------------------------
+// Al cambiarla se recarga la página: es la recarga la que hace que el
+// navegador la pida (las consultas de fondo no muestran la ventana).
+async function claveGuardar(deger) {
+  if (!ROBOT) { tost('El robot está apagado', true); return; }
+  try {
+    const c = await fetch('/api/clave', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ deger }),
+    });
+    if (!c.ok) {
+      const h = await c.json().catch(() => ({}));
+      tost(h.hata || 'no se pudo guardar', true);
+      return;
+    }
+    $('#pClave').value = '';
+    tost(deger ? 'Contraseña guardada' : 'Contraseña quitada');
+    setTimeout(() => location.reload(), 1500);
+  } catch {
+    tost('No se pudo contactar con el robot', true);
+  }
+}
+
+$('#pGuardar').addEventListener('click', () => {
+  const deger = $('#pClave').value;
+  if (deger.length < 4) { tost('Mínimo 4 caracteres', true); return; }
+  claveGuardar(deger);
+});
+$('#pQuitar').addEventListener('click', () => claveGuardar(''));
+
 $('#fabrika').addEventListener('click', async () => {
   if (!confirm('¿Borrar Wi-Fi, memoria y todos los ajustes?')) return;
   if (!ROBOT) {

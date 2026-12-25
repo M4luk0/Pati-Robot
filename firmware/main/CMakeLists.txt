@@ -5,6 +5,7 @@ idf_component_register(
         "pati_anahtar.cpp"
         "pati_ayar.cpp"
         "pati_cikarim.cpp"
+        "pati_clave.cpp"
         "pati_ekran.cpp"
         "pati_gozler.cpp"
         "pati_guncelleme.cpp"
@@ -31,6 +32,7 @@ idf_component_register(
         esp-tls           # cikarim istegi TLS
         esp_https_ota     # panelden guncelleme: pati.bin'i indirip yazmak
         app_update        # OTA bolumleri, geri alma, kosan surumun imzasi
+        mbedtls           # base64 de la contraseña del panel
         nvs_flash         # wifi bilgisi, hafiza ve (ayri bolumde) anahtar
     EMBED_FILES
         # Panel sayfasi. panel/ klasorunun AYNISI gomuluyor: bir

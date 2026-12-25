@@ -16,6 +16,7 @@
 #include "pati_ag.hpp"
 #include "pati_anahtar.hpp"
 #include "pati_ayar.hpp"
+#include "pati_clave.hpp"
 #include "pati_gozler.hpp"
 #include "pati_guncelleme.hpp"
 #include "pati_hafiza.hpp"
@@ -497,6 +498,7 @@ esp_err_t fabrika_isle(httpd_req_t* r)
     kullanim_sifirla();
     ayar_sifirla();
     ag_unut();
+    clave_yaz("");
 
     // 🔴 GEMINI ANAHTARI BILEREK SILINMIYOR. Buraya `anahtar_sil()`
     // EKLEMEYIN.
@@ -516,6 +518,34 @@ esp_err_t fabrika_isle(httpd_req_t* r)
     vTaskDelay(pdMS_TO_TICKS(500));
     esp_restart();
     return ESP_OK;
+}
+
+// ---------------------------------------------------------------------------
+// Contraseña del panel: POST /api/clave {"deger":"..."} (vacío = quitarla)
+// ---------------------------------------------------------------------------
+
+esp_err_t clave_isle(httpd_req_t* r)
+{
+    std::string govde;
+    if (!govde_oku(r, govde)) return hata_yolla(r, "400", "no se pudo leer la petición");
+
+    cJSON* k = cJSON_Parse(govde.c_str());
+    if (k == nullptr) return hata_yolla(r, "400", "datos mal formados");
+    const std::string nueva = json_dize(k, "deger");
+    cJSON_Delete(k);
+
+    if (!clave_yaz(nueva)) {
+        return hata_yolla(r, "400", "la contraseña debe tener de 4 a 64 caracteres");
+    }
+    return json_yolla(r, "{\"tamam\":true}");
+}
+
+// Todas las rutas pasan por aquí: un solo sitio donde pedir la contraseña.
+template <esp_err_t (*Ruta)(httpd_req_t*)>
+esp_err_t protegida(httpd_req_t* r)
+{
+    if (!clave_comprobar(r)) return ESP_OK;
+    return Ruta(r);
 }
 
 // ---------------------------------------------------------------------------
@@ -641,16 +671,17 @@ esp_err_t panel_baslat()
     }
 
     const httpd_uri_t yollar[] = {
-        {"/api/durum", HTTP_GET, durum_isle, nullptr},
-        {"/api/aglar", HTTP_GET, aglar_isle, nullptr},
-        {"/api/wifi", HTTP_POST, wifi_isle, nullptr},
-        {"/api/ayar", HTTP_POST, ayar_isle, nullptr},
-        {"/api/hafiza", HTTP_POST, hafiza_isle, nullptr},
-        {"/api/anahtar", HTTP_POST, anahtar_isle, nullptr},
-        {"/api/guncelleme", HTTP_POST, guncelleme_isle, nullptr},
-        {"/api/fabrika", HTTP_POST, fabrika_isle, nullptr},
+        {"/api/durum", HTTP_GET, protegida<durum_isle>, nullptr},
+        {"/api/aglar", HTTP_GET, protegida<aglar_isle>, nullptr},
+        {"/api/wifi", HTTP_POST, protegida<wifi_isle>, nullptr},
+        {"/api/ayar", HTTP_POST, protegida<ayar_isle>, nullptr},
+        {"/api/hafiza", HTTP_POST, protegida<hafiza_isle>, nullptr},
+        {"/api/anahtar", HTTP_POST, protegida<anahtar_isle>, nullptr},
+        {"/api/guncelleme", HTTP_POST, protegida<guncelleme_isle>, nullptr},
+        {"/api/fabrika", HTTP_POST, protegida<fabrika_isle>, nullptr},
+        {"/api/clave", HTTP_POST, protegida<clave_isle>, nullptr},
         // Joker EN SONDA: yukaridakiler once denenmeli.
-        {"/*", HTTP_GET, dosya_isle, nullptr},
+        {"/*", HTTP_GET, protegida<dosya_isle>, nullptr},
     };
     for (const auto& y : yollar) {
         httpd_register_uri_handler(g_sunucu, &y);
