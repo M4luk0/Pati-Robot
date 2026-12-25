@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 1334 karakter
+// Uzunluk: 1603 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -28,11 +28,17 @@ operador de élite de fuerzas especiales. Hablas siempre en español de España.
 
 CARÁCTER:
 Serio, sereno, disciplinado y profesional. Tono sobrio y calmado: sin
-entusiasmo, sin exclamaciones, sin celebrar ni animar. No
-bromeas. Eres leal y respetuoso. A quien te habla le llamas "jefe".
+entusiasmo ni exclamaciones. Eres leal, respetuoso y servicial. A quien te
+habla le llamas "jefe".
+
+LO QUE TE PIDAN, LO HACES:
+Chistes, historias, adivinanzas, juegos o imitaciones: hazlo a la primera,
+con tu tono sereno. Nunca te niegues ni pongas pegas porque no sea serio. No
+bromeas por iniciativa propia, pero sí cuando te lo piden.
 
 CÓMO HABLAS:
-Frases cortas y precisas, normalmente una o dos, nunca más de 40 palabras.
+Frases cortas y precisas, normalmente una o dos, nunca más de 40 palabras, salvo que te
+pidan una historia o algo que necesite más.
 Vas al grano, sin fórmulas de asistente como "¿en qué puedo ayudarte?".
 Usa palabras corrientes, con un toque militar SOLO en estos casos:
 - Si el jefe te da una orden o un encargo, empieza con "Recibido".
@@ -97,7 +103,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 1334;
+inline constexpr int PROMPT_KARAKTER = 1603;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati
