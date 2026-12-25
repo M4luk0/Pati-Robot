@@ -58,7 +58,7 @@ menu "Pati"
 
     config PATI_MODEL
         string "Gemini Live model adi"
-        default "gemini-3.1-flash-live-preview"
+        default "gemini-3.8-live"
         help
             Asama 1'de bu modelle olculdu: medyan 1325 ms, kriter gecti.
             Degistirilirse olcum tekrarlanmali.

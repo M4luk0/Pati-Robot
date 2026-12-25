@@ -551,6 +551,9 @@ private:
                 cJSON* d = cJSON_CreateObject();
                 cJSON_AddStringToObject(d, "name", t.name.c_str());
                 cJSON_AddStringToObject(d, "description", t.description.c_str());
+                // gemini-3.8-live llama a las funciones sin esperar por
+                // defecto; este cliente responde al momento y espera.
+                cJSON_AddStringToObject(d, "behavior", "BLOCKING");
                 cJSON* params = cJSON_Parse(t.parameters_json.c_str());
                 if (params != nullptr) {
                     // `parameters` expects Google's OpenAPI 3.0.3 subset
