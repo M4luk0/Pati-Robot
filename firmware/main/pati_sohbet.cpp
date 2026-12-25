@@ -295,7 +295,11 @@ void yenileme_gerekirse()
     g_istemci->stop();
     // Hafiza bu tur icinde degismis olabilir (yeni bir sey ogrenildi,
     // ebeveyn not yazdi); prompt tazelensin.
+    const std::string voz_antes = g_ayar.voice;
     prompt_kur();
+    // Una sesión reanudada conserva la voz con la que se creó: si se ha
+    // cambiado en el panel hay que abrir una nueva.
+    if (g_ayar.voice != voz_antes) g_istemci->forget_session();
     const auto sonuc = g_istemci->start(g_ayar);
 
     g_yenileniyor = false;
@@ -343,7 +347,9 @@ void kopmayi_toparla()
     if (acik_tur() != nullptr) tur_kapat();
     g_konusuyor = false;
     g_istemci->stop();
+    const std::string voz_antes = g_ayar.voice;
     prompt_kur();
+    if (g_ayar.voice != voz_antes) g_istemci->forget_session();
     g_koptu = false;
     g_yenileniyor = false;
 

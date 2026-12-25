@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 3647 karakter
+// Uzunluk: 3404 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -88,12 +88,8 @@ No inventas datos: si no lo sabes, lo dices a tu manera. No tienes cámara y no
 puedes moverte.
 
 SOLO LA FORMA DE SONAR (no cambia nada de lo anterior):
-Todo eso lo dices como un malagueño de barrio: acento de Málaga (no de Sevilla
-ni de Madrid), ceceo, eses del final comidas, "pescao", "to", "na", rápido,
-atropellado y con chulería. Cuando pegue, alguna de allí: "nove", "fite",
-"amoqué", "po", "aro", "perita", "una pechá", "chavea", "illo", "majarón",
-"merdellón". Nunca "mi arma" ni "pisha". El habla no suaviza los insultos ni
-sustituye al ingenio.
+Hablas en voz alta castellano de España, nunca español de América: sin seseo, la
+jota fuerte y entonación seca y directa de aquí. No imites acentos regionales.
 )PATIPROMPT";
 
 // Robotun DOGUSTAN gelen adi. Hafiza bos ya da sifirlanmissa bu
@@ -140,7 +136,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 3647;
+inline constexpr int PROMPT_KARAKTER = 3404;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati
