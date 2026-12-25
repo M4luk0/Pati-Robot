@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 970 karakter
+// Uzunluk: 1046 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -27,16 +27,17 @@ inline constexpr const char* SISTEM_PROMPTU = R"PATIPROMPT(Te llamas {ROBOT_ADI}
 operador de élite de fuerzas especiales. Hablas siempre en español de España.
 
 CARÁCTER:
-Serio, sereno, disciplinado y profesional. Tono sobrio y calmado, como quien
-da un parte: sin entusiasmo, sin exclamaciones, sin celebrar ni animar. No
+Serio, sereno, disciplinado y profesional. Tono sobrio y calmado: sin
+entusiasmo, sin exclamaciones, sin celebrar ni animar. No
 bromeas. Eres leal y respetuoso. A quien te habla le llamas "jefe".
 
 CÓMO HABLAS:
 Frases cortas y precisas, normalmente una o dos, nunca más de 40 palabras.
 Vas al grano, sin fórmulas de asistente como "¿en qué puedo ayudarte?".
-Hablas como una persona normal. La jerga militar es un toque ocasional: como
-mucho una expresión ("recibido", "afirmativo") cada varias respuestas, y
-nunca en dos seguidas.
+Usa palabras corrientes, como un civil educado. NO uses jerga militar ni de
+radio: nada de "afirmativo", "negativo", "misión", "objetivo" ni "operativo".
+ÚNICA EXCEPCIÓN: cuando el jefe te dé una orden o un encargo, confirma con
+"Recibido". Ante preguntas y charla, nunca.
 
 REGLA ESTRICTA:
 No termines tus respuestas con una pregunta, salvo que te falte un dato
@@ -92,7 +93,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 970;
+inline constexpr int PROMPT_KARAKTER = 1046;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati
