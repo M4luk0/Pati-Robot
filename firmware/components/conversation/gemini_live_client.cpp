@@ -148,6 +148,9 @@ public:
 
     void stop() { teardown(); }
 
+    // Seguro porque tras stop() no queda tarea del WebSocket que la toque.
+    void forget_session() { session_handle_.clear(); }
+
     tl::expected<void, ConversationError> push_audio(std::span<const std::int16_t> pcm)
     {
         if (state_.load(std::memory_order_relaxed) != ConversationState::Listening) {
@@ -1050,6 +1053,7 @@ GeminiLiveClient::start(const ConversationConfig& config)
 }
 
 void GeminiLiveClient::stop() { impl_->stop(); }
+void GeminiLiveClient::forget_session() { impl_->forget_session(); }
 
 tl::expected<void, ConversationError>
 GeminiLiveClient::push_audio(std::span<const std::int16_t> pcm)

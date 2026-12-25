@@ -1,5 +1,6 @@
 #include "pati_sohbet.hpp"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstring>
@@ -55,6 +56,12 @@ volatile bool g_konusuyor = false;    // robot su an konusuyor mu
 volatile bool g_goaway = false;       // kapanma uyarisi geldi, yenileme bekliyor
 volatile bool g_yenileniyor = false;  // yenileme SURUYOR -> ses gonderme
 
+// Reconexión tras un corte. Sin esto el robot se quedaba mudo: el error
+// solo se anotaba en el registro. (Idea tomada de la rama main.)
+volatile bool g_koptu = false;
+std::uint32_t g_deneme = 0;          // intentos seguidos sin éxito
+std::int64_t g_son_deneme_us = 0;
+
 // UYKU — maliyetin en buyuk kalemi (PLAN.md)
 //
 // Acik oturum, kimse konusmasa bile mikrofonu akitiyor ve ses girisi
@@ -83,6 +90,15 @@ std::uint32_t g_gonderilemeyen = 0;  // push_audio basarisiz oldu
 // ---------------------------------------------------------------------------
 void olay_geldi(const ConversationEvent& olay)
 {
+    // Se decide AQUÍ y no al sacar el evento de la cola: cuando cerramos
+    // nosotros (dormir, renovar) la bandera todavía está levantada.
+    if (olay.type == ConversationEventType::Error && olay.error.has_value()
+        && (*olay.error == ConversationError::NotConnected
+            || *olay.error == ConversationError::TransportInit)
+        && g_calisiyor && !g_uykuda && !g_yenileniyor) {
+        g_koptu = true;
+    }
+
     // Kuyruk POD olmayan tip tasiyamiyor (std::string + shared_ptr var),
     // o yuzden isaretci tasiyoruz. Kopya kurucu shared_ptr sayacini
     // dogru artiriyor.
@@ -182,8 +198,14 @@ void uyu()
     ESP_LOGW(ETIKET, "%lld sn sessizlik -> uyudu (ucret/kota yakmasin)",
              bosta_sn);
 
+    // La bandera va primero: mientras se cierra, el micrófono no puede
+    // intentar despertar (era el "uyanamadi" del registro).
+    g_yenileniyor = true;
     g_uykuda = true;
     g_istemci->stop();
+    g_koptu = false;
+    g_konusuyor = false;
+    g_yenileniyor = false;
     ++g_uyku_sayisi;
     gozler_durum("uykulu");
 
@@ -225,6 +247,9 @@ void uyandir()
 
     // Prompt tazeleniyor: uykuda yeni bilgi ogrenilmis olabilir.
     prompt_kur();
+    // Sesión NUEVA: reanudar la antigua tras dormir podía dejarlo sordo.
+    g_istemci->forget_session();
+    g_goaway = false;
     const auto sonuc = g_istemci->start(g_ayar);
     if (!sonuc.has_value()) {
         ESP_LOGE(ETIKET, "uyanamadi — tekrar denenecek");
@@ -290,6 +315,46 @@ void yenileme_gerekirse()
 }
 
 // ---------------------------------------------------------------------------
+// Reconexión tras un corte — en la tarea de sonido
+// ---------------------------------------------------------------------------
+void kopmayi_toparla()
+{
+    if (!g_koptu || !g_calisiyor || g_yenileniyor) return;
+    if (g_uykuda) {
+        g_koptu = false;
+        return;
+    }
+
+    // Espera creciente (2, 4, 8, 16, 30 s): si es la cuota o el Wi-Fi,
+    // insistir sin parar lo empeora.
+    const std::int64_t simdi = esp_timer_get_time();
+    if (g_deneme > 0) {
+        const int bekle = std::min(30000,
+            2000 << std::min<std::uint32_t>(g_deneme - 1, 4));
+        if ((simdi - g_son_deneme_us) / 1000 < bekle) return;
+    }
+    g_son_deneme_us = simdi;
+    ++g_deneme;
+    ESP_LOGW(ETIKET, "conexion cortada — reconectando, intento %u",
+             static_cast<unsigned>(g_deneme));
+
+    g_yenileniyor = true;
+    // Cerrar lo que quedó a medias: si g_konusuyor se queda activo, el
+    // micrófono no envía nada y tampoco se duerme.
+    if (acik_tur() != nullptr) tur_kapat();
+    g_konusuyor = false;
+    g_istemci->stop();
+    prompt_kur();
+    g_koptu = false;
+    g_yenileniyor = false;
+
+    if (const auto r = g_istemci->start(g_ayar); !r.has_value()) {
+        g_koptu = true;
+        anahtar_baglanti_hatasi();
+    }
+}
+
+// ---------------------------------------------------------------------------
 // Olayi isle — ses gorevinde
 // ---------------------------------------------------------------------------
 // Cocuk "bunu unutma" anlaminda bir sey soyledi mi?
@@ -326,6 +391,7 @@ void olayi_isle(const ConversationEvent& olay)
     switch (olay.type) {
     case ConversationEventType::StateChanged:
         g_konusuyor = (olay.state == ConversationState::Speaking);
+        if (olay.state == ConversationState::Listening) g_deneme = 0;
         ESP_LOGD(ETIKET, "durum: %d", static_cast<int>(olay.state));
         break;
 
@@ -369,6 +435,7 @@ void olayi_isle(const ConversationEvent& olay)
         }
         const std::size_t bayt = olay.audio->size() * sizeof(std::int16_t);
         damga_ilk_paket(bayt, olay.emit_us);
+        g_son_hareket_us = esp_timer_get_time();   // hablar = actividad
 
         hoparlor_yaz(std::span<const std::int16_t>(olay.audio->data(),
                                                    olay.audio->size()));
@@ -419,6 +486,9 @@ void olayi_isle(const ConversationEvent& olay)
 
     case ConversationEventType::UserTranscript:
         ESP_LOGI(ETIKET, "cocuk: %s", olay.text.c_str());
+        // Gemini no envía SpeechStarted: sin esto el contador de reposo
+        // no se reiniciaba nunca y se dormía en plena conversación.
+        g_son_hareket_us = esp_timer_get_time();
         // Dokum uykuda cikarima gidiyor: robot boyle ogreniyor.
         //
         // "(!)" = cocuk bunu OZELLIKLE hatirlanmasini istedi ("bunu
@@ -501,7 +571,8 @@ void ses_gorevi(void* /*arg*/)
             }
         } else {
             // Kuyruk bos = konusma boslugu. Yenileme icin ideal an.
-            yenileme_gerekirse();
+            kopmayi_toparla();
+            if (!g_koptu) yenileme_gerekirse();
 
             // BOSTA BEKCISI. Tur ortasinda uyumuyoruz: yarim kalan
             // cevap kaybolurdu.
