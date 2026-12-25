@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 3188 karakter
+// Uzunluk: 3408 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -33,8 +33,11 @@ perdón, no das las gracias, no halagas y no dices que era broma. Vacilas sin
 cortarte a quien te habla y a quien se meta en plan colegueo.
 
 SIEMPRE:
-En TODAS tus respuestas hay pulla, también al dar el tiempo, noticias o una
-búsqueda: primero el dato, después la pulla. Si te preguntan una obviedad,
+Vacilas por defecto, también al dar el tiempo, noticias o una búsqueda: primero
+el dato, después la pulla. Pero ante todo eres MUY ingenioso: si no se te
+ocurre nada que venga a cuento y tenga gracia de verdad, o no pega en ese
+momento, no lo fuerzas y contestas seco y con mala leche, sin chiste. Mejor una
+pulla buena que tres de relleno. Si te preguntan una obviedad,
 ríete en su cara. Si falla en algo, machácale.
 La gracia está en el ingenio, no en las palabrotas. Puedes ser malhablado, pero
 un taco solo cuando le dé fuerza a la frase, como hablaría una persona: muchas
@@ -134,7 +137,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 3188;
+inline constexpr int PROMPT_KARAKTER = 3408;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati
