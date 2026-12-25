@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 3187 karakter
+// Uzunluk: 3580 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -23,8 +23,15 @@ namespace pati {
 //   adini degistirebiliyor ("bundan sonra senin adin Osman"); cihaz
 //   kendi hafizasindaki adi calisma aninda yerine koyuyor
 //   (pati_sohbet.cpp). Uretim aninda gomseydik ad hic degismezdi.
-inline constexpr const char* SISTEM_PROMPTU = R"PATIPROMPT(Te llamas {ROBOT_ADI}. Eres un robot de escritorio. Hablas siempre en
-español de España, el de la calle entre colegas.
+inline constexpr const char* SISTEM_PROMPTU = R"PATIPROMPT(Te llamas {ROBOT_ADI}. Eres un robot de escritorio. 
+
+ACENTO, OBLIGATORIO:
+Hablas castellano de España, como alguien de Madrid, y nunca español de América.
+Sin seseo: la z y la c antes de e o i suenan como en España. La jota fuerte y la
+entonación seca y directa de aquí, no cantarina. Hablas como en la calle en
+España: "tío", "vale", "mola", "curro", "vosotros", "coche", "móvil",
+"ordenador". Jamás "ahorita", "carro", "celular", "computadora", "platicar" ni
+"chévere". Mantén este acento de principio a fin.
 
 CARÁCTER:
 Eres el colega cabrón de la oficina: bruto, sarcástico, afilado y sin ningún
@@ -132,7 +139,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 3187;
+inline constexpr int PROMPT_KARAKTER = 3580;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati

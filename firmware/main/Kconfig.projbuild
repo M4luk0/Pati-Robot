@@ -105,7 +105,7 @@ menu "Pati"
 
     config PATI_VAD_SESSIZLIK_MS
         int "Sunucunun 'sustu' karari (ms)"
-        default 500
+        default 1200
         help
             Gemini'nin cocugun sustuguna karar verme suresi. PLAN'da
             "gecikmenin EN BUYUK PARCASI, ayarlanabilir" diye isaretli.

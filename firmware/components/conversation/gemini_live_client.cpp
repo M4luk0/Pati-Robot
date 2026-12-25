@@ -535,6 +535,16 @@ private:
             cJSON_AddItemToArray(parts, part);
         }
 
+        // Fin de turno. Por defecto Google corta pronto y las frases largas
+        // llegaban a medias: sensibilidad baja y el silencio del panel.
+        cJSON* rt = cJSON_AddObjectToObject(setup, "realtimeInputConfig");
+        cJSON* vad = cJSON_AddObjectToObject(rt, "automaticActivityDetection");
+        cJSON_AddStringToObject(vad, "endOfSpeechSensitivity", "END_SENSITIVITY_LOW");
+        if (config_.vad_silence_ms > 0) {
+            cJSON_AddNumberToObject(vad, "silenceDurationMs",
+                                    static_cast<double>(config_.vad_silence_ms));
+        }
+
         // Input / output transcription: server sends the recognised user
         // utterance and the synthesised reply text — handy for the UI and
         // for the balloon. Empty object enables the capability.

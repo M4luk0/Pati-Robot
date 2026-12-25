@@ -181,9 +181,7 @@ void prompt_kur()
     // guncellenmeli, yoksa panelden ses degistirmek hicbir sey
     // yapmiyor gibi gorunur.
     g_ayar.voice = ayar_ses_adi();
-    if (ayar_vad_ms() > 0) {
-        g_ayar.vad_silence_ms = ayar_vad_ms();
-    }
+    g_ayar.vad_silence_ms = ayar_vad_ms() > 0 ? ayar_vad_ms() : 1200;
 }
 
 // Oturumu kapatir ama NESNEYI YASATIR.
@@ -750,9 +748,7 @@ esp_err_t sohbet_baslat()
     g_ayar.input_sample_rate_hz = PATI_MIK_HZ;
     g_ayar.output_sample_rate_hz = PATI_HOP_HZ;
     g_ayar.enable_input_transcription = true;  // dokum: uyum sayimi icin
-    if (ayar_vad_ms() > 0) {
-        g_ayar.vad_silence_ms = ayar_vad_ms();
-    }
+    g_ayar.vad_silence_ms = ayar_vad_ms() > 0 ? ayar_vad_ms() : 1200;
 
     ESP_LOGI(ETIKET, "model=%s ses=%s giris=%lu Hz cikis=%lu Hz vad=%lu ms",
              g_ayar.model.c_str(), g_ayar.voice.c_str(),
