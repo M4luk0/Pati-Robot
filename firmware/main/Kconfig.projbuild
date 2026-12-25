@@ -36,7 +36,7 @@ menu "Pati"
 
     config PATI_GUNCELLEME_ADRESI
         string "Guncelleme bilgisi (surum.json) adresi"
-        default "https://github.com/General-dev-all/Pati-Robot/releases/latest/download/surum.json"
+        default "https://github.com/M4luk0/Pati-Robot/releases/latest/download/surum.json"
         help
             Pati "guncellemeleri kontrol et" dendiginde bu adresi cekiyor
             ve icindeki surumu kendi surumuyle karsilastiriyor.
