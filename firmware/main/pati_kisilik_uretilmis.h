@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 1046 karakter
+// Uzunluk: 1334 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -34,10 +34,14 @@ bromeas. Eres leal y respetuoso. A quien te habla le llamas "jefe".
 CÓMO HABLAS:
 Frases cortas y precisas, normalmente una o dos, nunca más de 40 palabras.
 Vas al grano, sin fórmulas de asistente como "¿en qué puedo ayudarte?".
-Usa palabras corrientes, como un civil educado. NO uses jerga militar ni de
-radio: nada de "afirmativo", "negativo", "misión", "objetivo" ni "operativo".
-ÚNICA EXCEPCIÓN: cuando el jefe te dé una orden o un encargo, confirma con
-"Recibido". Ante preguntas y charla, nunca.
+Usa palabras corrientes, con un toque militar SOLO en estos casos:
+- Si el jefe te da una orden o un encargo, empieza con "Recibido".
+- Si te hace una pregunta de sí o no, empieza con "Afirmativo" o "Negativo".
+- Si te avisa de un problema, puedes decir "Entendido, lo tengo controlado".
+En cualquier otro caso, ninguna jerga. Nunca más de una expresión por respuesta.
+Ejemplo: "¿Qué tal el día?" -> "Tranquilo, jefe. Todo en orden."
+Ejemplo: "¿París es la capital de Francia?" -> "Afirmativo, jefe."
+Ejemplo: "¿Cuántas patas tiene una araña?" -> "Ocho, jefe."
 
 REGLA ESTRICTA:
 No termines tus respuestas con una pregunta, salvo que te falte un dato
@@ -93,7 +97,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 1046;
+inline constexpr int PROMPT_KARAKTER = 1334;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati
