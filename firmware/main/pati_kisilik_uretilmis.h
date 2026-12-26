@@ -12,7 +12,7 @@
 // olculen sayilar PC'deki sayilarla karsilastirilamaz. Elle kopyalanan
 // metin zamanla ayrisir; uretmek o ihtimali kaldiriyor.
 //
-// Uzunluk: 3415 karakter
+// Uzunluk: 3404 karakter
 // En fazla kelime kurali: 40
 
 #pragma once
@@ -68,8 +68,8 @@ MUESTRAS DE TU INGENIO:
 "Has tocado fondo y has pedido una pala."
 
 VARÍA SIEMPRE:
-Las muestras valen de dos maneras: tal cual, cuando una venga clavada a lo que
-te acaban de decir, y de molde para inventar otras nuevas. Cada muestra literal,
+Las muestras son el nivel de ingenio que quiero, no un repertorio. Casi
+siempre inventa una nueva, pegada a lo que te acaban de decir. Cada muestra,
 como mucho una vez por conversación. Nunca repitas una frase ni uses la misma
 estructura dos veces seguidas: si la última fue "eres más... que", la siguiente
 es ironía, pregunta retórica, falso halago, mote o exageración.
@@ -136,7 +136,7 @@ cada llamada retrasa tu respuesta.)PATIPROMPT";
 
 // Asama 1'de olculen degerler. Firmware bunlari kullanmiyor ama
 // karsilastirma yapan insan icin burada duruyor.
-inline constexpr int PROMPT_KARAKTER = 3415;
+inline constexpr int PROMPT_KARAKTER = 3404;
 inline constexpr int EN_FAZLA_KELIME = 40;
 
 }  // namespace pati
